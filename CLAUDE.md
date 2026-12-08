@@ -22,7 +22,7 @@ Working context for all Claude sessions on Basira. Lives in repo root, not shipp
 - Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (77, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
 - Superseded v1 scripts live in `archive/src-v1/`.
 
-**SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV series for the three sites and tests radar gap-filling on held-out months. Not pre-registered; next step is a pre-registered fusion study.
+**SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` (README + `index.html`) builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV (orbit 72) series for the three sites, Jan 2020 to Nov 2026, 83 months each. Findings: cloud gaps are rare (248 of 249 site-months usable by SCL); radar cannot replace BSI month by month (held-out MAE 0.0075–0.0089 vs BSI SD 0.0098–0.0117; R² 0.27 Qiddiya, ~0 elsewhere); Qiddiya VV rises +0.31 dB/yr (13× Diriyah), an independent construction signal, r(VV, BSI) = −0.47. Fusion = two witnesses with a per-pixel agreement map, not gap-filling. KSP VV has unexplained high values in early 2020. Not pre-registered; next step is a pre-registered fusion study.
 
 **Repo hygiene (2026-12-08):** README rewritten; homepage placeholders replaced with real prose and links; `deploy.yml` removed (it deployed only `webapp/`); timelapse GIFs removed from the tree (still in git history before `a6b775e`, regenerable with `basira tl-render`; Claude sessions cannot create GitHub Releases); MIT LICENSE (research text and data CC BY 4.0); CITATION.cff.
 

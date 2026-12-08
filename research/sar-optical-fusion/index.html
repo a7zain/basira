@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can radar stand in for optical data? — Basira research</title>
+  <meta name="description" content="Exploratory note: Sentinel-1 radar cannot replace Sentinel-2 bare-ground readings month by month at Riyadh, but at Qiddiya it records construction on its own (+0.31 dB a year).">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1
+id="can-radar-stand-in-for-optical-data-at-riyadhs-vision-2030-sites">Can
+radar stand in for optical data at Riyadh’s Vision 2030 sites?</h1>
+<p><em>Ahmed Zainaddin · Basira research · exploratory note · 8 December
+2026</em></p>
+<p><strong>Status: exploratory, not pre-registered.</strong> This note
+sizes the question before a pre-registered fusion study is written.
+Treat its numbers as a first look.</p>
+<h2 id="why-ask">Why ask</h2>
+<p>Sentinel-2 vegetation and bare-ground indices go blind when dust or
+cloud fills a scene. Sentinel-1 radar sees through both. If radar could
+predict the optical indices, it could fill the blind months. This note
+tests that at Qiddiya, King Salman Park and Diriyah Gate, January 2020
+to November 2026 (83 months).</p>
+<h2 id="what-was-built">What was built</h2>
+<p>For each site and month, using the <code>basira</code> package
+(<code>basira.stac</code>, <code>basira.indices</code>,
+<code>basira.fusion</code>):</p>
+<ul>
+<li><strong>Sentinel-2 L2A</strong> (Earth Search): the best scene of
+the month, its clear share from the scene classification layer, and the
+median NDVI and Bare Soil Index (BSI) over clear pixels in the site
+box.</li>
+<li><strong>Sentinel-1 RTC</strong> (Planetary Computer): from the
+relative orbit most common over the site (orbit 72), the scene closest
+to the Sentinel-2 date, and the mean VV backscatter in dB.</li>
+<li><strong>Held-out test:</strong> every fourth usable month was
+hidden, its BSI was predicted from radar with
+<code>basira.fusion.gap_fill_series</code> fitted on the other months,
+and the error was compared with the plain spread (standard deviation) of
+BSI.</li>
+</ul>
+<p>Data: <a
+href="https://github.com/a7zain/basira/tree/main/research/sar-optical-fusion/data"><code>data/monthly_series_&lt;site&gt;.csv</code></a>, <a
+href="https://github.com/a7zain/basira/blob/main/research/sar-optical-fusion/data/summary.json"><code>data/summary.json</code></a>. Code: <a
+href="https://github.com/a7zain/basira/blob/main/research/sar-optical-fusion/scripts/build_series.py"><code>scripts/build_series.py</code></a>,
+<a href="https://github.com/a7zain/basira/blob/main/research/sar-optical-fusion/scripts/analyze.py"><code>scripts/analyze.py</code></a>.</p>
+<figure>
+<img style="max-width:100%;height:auto" src="figures/fusion_series.png"
+alt="Monthly Sentinel-2 bare-ground index and Sentinel-1 radar, 2020–2026" />
+<figcaption aria-hidden="true">Monthly Sentinel-2 bare-ground index and
+Sentinel-1 radar, 2020–2026</figcaption>
+</figure>
+<h2 id="what-it-shows">What it shows</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Site</th>
+<th>Usable optical months</th>
+<th>Radar trend</th>
+<th>r(radar, BSI)</th>
+<th>Held-out BSI error vs spread</th>
+<th>Fit R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qiddiya</td>
+<td>83 of 83</td>
+<td><strong>+0.31 dB a year</strong></td>
+<td>−0.47</td>
+<td>0.0089 vs 0.0117</td>
+<td>0.27</td>
+</tr>
+<tr class="even">
+<td>King Salman Park</td>
+<td>83 of 83</td>
+<td>+0.18 dB a year</td>
+<td>+0.06</td>
+<td>0.0075 vs 0.0098</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<td>Diriyah Gate</td>
+<td>82 of 83</td>
+<td>+0.02 dB a year</td>
+<td>+0.26</td>
+<td>0.0089 vs 0.0106</td>
+<td>0.06</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li><strong>Cloud gaps are rare at Riyadh.</strong> Taking the best
+scene of each month, the scene classification layer marked 248 of 249
+site-months as usable. Cloud is not what limits optical monitoring here.
+Dust is, and the scene classification layer does not flag dust; that is
+what <a href="../dust-honesty/">piece B</a> measured.</li>
+<li><strong>Radar cannot stand in for the bare-ground index month by
+month.</strong> On hidden months, the error of the radar prediction
+(mean absolute error 0.0075–0.0089) was almost as large as the ordinary
+month-to-month spread of BSI (standard deviation 0.0098–0.0117). That is
+about what you would get by guessing the site’s average every month. At
+two of the three sites the fit explains almost nothing (R² 0.01 and
+0.06). Filling BSI from radar would add noise dressed up as data.</li>
+<li><strong>Radar is a second witness of its own.</strong> At Qiddiya,
+VV backscatter rose steadily, by about 2 dB from 2020 to 2026, 13 times
+faster than at Diriyah. That is what new walls, roofs and steel do to a
+radar signal, and it does not depend on dust. The construction ground
+that inflates Qiddiya’s NDVI (<a
+href="../construction-substrate-by-site/">piece A</a>) moves the
+opposite way to radar (r = −0.47), so the two sensors disagree in a way
+that can be read.</li>
+</ol>
+<p><strong>Reading:</strong> the right fusion at these sites is not
+gap-filling one sensor with the other. It is two independent witnesses
+whose agreement and disagreement are recorded pixel by pixel, which is
+what <code>basira.fusion.fuse_change</code> and <code>basira fuse</code>
+do.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Site-box averages hide parcel-level change, as piece A found for
+BSI.</li>
+<li>One radar orbit and one polarization (VV), with no terrain or
+moisture correction beyond RTC.</li>
+<li>King Salman Park’s radar series has unusually high values in early
+2020 (near 0 dB). These are not yet explained and may come from a scene
+edge or a processing change. They are kept as recorded.</li>
+<li>In this extraction (median over the whole site box, best scene each
+month), Qiddiya’s NDVI drifts slightly down (−0.002 a year). The rise in
+vegetation index discussed in pieces A and B comes from a different
+aggregation and scene set, so the two are not directly comparable.</li>
+<li>Not pre-registered. The next step is a pre-registered study that
+fixes the held-out design and the error threshold in advance.</li>
+</ul>
+<p><strong>Cite:</strong> Zainaddin, A. (2026). <em>Can radar stand in
+for optical data at Riyadh’s Vision 2030 sites?</em> Basira research
+note. Data CC BY 4.0, code MIT. Contains modified Copernicus Sentinel
+data (2020–2026).</p>
+
+    </article>
+  </main>
+</body>
+</html>

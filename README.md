@@ -17,7 +17,7 @@ Basira watches three Vision 2030 sites around Riyadh (Qiddiya, King Salman Park 
 |---|---|---|
 | [Dust honesty](https://a7zain.github.io/basira/research/dust-honesty/) (complete) | Does airborne dust inflate Sentinel-2 vegetation readings over Riyadh? | No, not in practice. The bias is about −0.002 NDVI across the normal range of dust (aerosol optical depth), too small to matter. |
 | [Construction ground](https://a7zain.github.io/basira/research/construction-substrate-by-site/) (complete) | Is the apparent "greening" at construction sites really bare construction ground? | **Qiddiya: yes.** More exposed bare ground goes with a higher vegetation reading (slope +0.69, 95% CI +0.34 to +1.04; the effect passes the 0.005 NDVI threshold that matters). King Salman Park: too few clear scenes to test. Diriyah: inconclusive. |
-| [Radar–optical fusion](research/sar-optical-fusion/) (exploratory) | Can Sentinel-1 radar fill the months that cloud or dust make unusable? | Monthly series for all three sites, with a held-out test of the gap-filling. |
+| [Radar–optical fusion](https://a7zain.github.io/basira/research/sar-optical-fusion/) (exploratory) | Can Sentinel-1 radar fill the months that cloud or dust make unusable? | Not month by month: on held-out months its bare-ground prediction is about as good as guessing the average. But at Qiddiya radar backscatter rose about 2 dB over 2020–2026 (+0.31 dB a year, 13 times Diriyah's rate), an independent record of construction. |
 
 The first two studies were pre-registered: the questions, tests and stop rules were written and committed before the analysis ran. When data ran short, the work stopped and the stop is reported as a result. The documents are in [`research/`](research/).
 

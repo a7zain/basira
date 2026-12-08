@@ -1,0 +1,77 @@
+{
+ "qiddiya_core": {
+  "months": 83,
+  "optical_usable": 83,
+  "radar_available": 82,
+  "radar_fills_gap_months": 0,
+  "trend_per_year": {
+   "ndvi": -0.00228,
+   "bsi": -0.00347,
+   "vv_db": 0.309
+  },
+  "r_vv_bsi": [
+   -0.472,
+   82
+  ],
+  "r_vv_ndvi": [
+   -0.404,
+   82
+  ],
+  "holdout": {
+   "n": 21,
+   "train_r2": 0.27,
+   "mae_bsi": 0.0089,
+   "sd_bsi": 0.0117
+  }
+ },
+ "king_salman_park": {
+  "months": 83,
+  "optical_usable": 83,
+  "radar_available": 82,
+  "radar_fills_gap_months": 0,
+  "trend_per_year": {
+   "ndvi": -0.00055,
+   "bsi": -0.00151,
+   "vv_db": 0.1778
+  },
+  "r_vv_bsi": [
+   0.06,
+   82
+  ],
+  "r_vv_ndvi": [
+   -0.039,
+   82
+  ],
+  "holdout": {
+   "n": 21,
+   "train_r2": 0.006,
+   "mae_bsi": 0.0075,
+   "sd_bsi": 0.0098
+  }
+ },
+ "diriyah_gate": {
+  "months": 83,
+  "optical_usable": 82,
+  "radar_available": 82,
+  "radar_fills_gap_months": 1,
+  "trend_per_year": {
+   "ndvi": -0.0004,
+   "bsi": -0.0004,
+   "vv_db": 0.024
+  },
+  "r_vv_bsi": [
+   0.26,
+   81
+  ],
+  "r_vv_ndvi": [
+   -0.374,
+   81
+  ],
+  "holdout": {
+   "n": 21,
+   "train_r2": 0.056,
+   "mae_bsi": 0.0089,
+   "sd_bsi": 0.0106
+  }
+ }
+}
