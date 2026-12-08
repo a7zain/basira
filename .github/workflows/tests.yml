@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "index.html", "css/**", "js/**", "assets/**", "webapp/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -e ".[report,dev]"
+      - name: Lint (correctness checks)
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: CLI smoke test
+        run: basira list

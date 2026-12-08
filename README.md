@@ -4,6 +4,8 @@
 
 Basira watches three Vision 2030 sites around Riyadh (Qiddiya, King Salman Park and Diriyah Gate) from Sentinel-1 radar and Sentinel-2 optical imagery, every month from January 2020 to April 2026. It then tests which of the changes it sees are real and which come from dust, bare construction ground or gaps in the data.
 
+[![Tests](https://github.com/a7zain/basira/actions/workflows/tests.yml/badge.svg)](https://github.com/a7zain/basira/actions/workflows/tests.yml)
+
 **Live site:** https://a7zain.github.io/basira/
 **Author:** Ahmed Zainaddin · [LinkedIn](https://www.linkedin.com/in/ahmed-zainaddin)
 
@@ -31,8 +33,14 @@ Both studies were pre-registered: the questions, tests and stop rules were writt
 ```
 index.html, css/, js/, assets/   Public site (GitHub Pages)
 research/                        Pre-registered research pieces, scripts and write-ups
-src/                             Sentinel-1 / Sentinel-2 pipeline scripts
+src/basira/                      The pipeline as one Python package
+  sar/                           Sentinel-1 preprocessing, log-ratio change, classes
+  timelapse/                     Per-site Sentinel-2 monthly series and timelapses
+  ndvi/                          Riyadh NDVI time series, anomalies, hotspots
+  cli.py                         The `basira` command
+tests/                           Unit tests (run on every push)
 webapp/                          Earlier Riyadh dashboard (Leaflet)
+archive/                         Superseded first-version scripts, kept for reference
 docs/                            Design notes and session logs
 ```
 
@@ -41,13 +49,18 @@ docs/                            Design notes and session logs
 Python 3.11+, a free Copernicus Data Space account with a Sentinel Hub OAuth client, and (for the research engines) a Google Earth Engine project.
 
 ```bash
-pip install -r requirements.txt
-cp .env.example .env      # add your Sentinel Hub client ID and secret
-python src/preprocess_v2.py       # Sentinel-1 preprocessing
-python src/change_detect_v2.py    # SAR log-ratio change detection
-python src/phase4_download.py     # Sentinel-2 monthly series
-python src/phase4_green_map.py    # vegetation persistence map
+pip install -e ".[report]"     # installs the `basira` command
+cp .env.example .env           # add your Sentinel Hub client ID and secret
+
+basira list                    # every stage, grouped by pipeline
+basira run sar                 # Sentinel-1: preprocess -> change -> classes -> validation sites
+basira run ndvi                # Sentinel-2: monthly scenes -> NDVI -> anomalies -> hotspots
+basira tl-download --aoi qiddiya_core --start 2020-01 --end 2026-04
+basira tl-render --aoi qiddiya_core --format mp4
+basira sar-detect --threshold 2.5   # any single stage, with its own options
 ```
+
+Run commands from inside the repository; outputs go to `data/`, `outputs/` and `webapp/data/` as before. For development: `pip install -e ".[report,dev]"`, then `pytest` and `ruff check .`.
 
 ## Limits
 
@@ -60,7 +73,7 @@ python src/phase4_green_map.py    # vegetation persistence map
 
 1. Write up the construction-substrate study (methods memo plus site pieces).
 2. Fuse radar and optical data month by month, so dust and cloud stop leaving gaps.
-3. Package the pipeline as one installable Python module with a single command-line entry point and tests.
+3. Use Basira as the change-detection engine for the Tayf case studies (gas flares, mangroves), on the same code.
 
 ---
 

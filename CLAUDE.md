@@ -4,6 +4,16 @@
 
 Working context for all Claude sessions on Basira. Lives in repo root, not shipped to readers. Read at session start, update at session end.
 
+## Update 2026-12-08 (package restructure)
+
+- Pipeline is now one package: `src/basira/` (`sar/`, `timelapse/`, `ndvi/`, `report.py`, `core.py`, `cli.py`). Old `src/*.py` names map to CLI stages; see `basira list` and `docs/sessions/2026-12-08.md`.
+- Install with `pip install -e ".[report,dev]"`; run stages as `basira <stage>` or `basira run sar|ndvi` from inside the repo. `basira.core.repo_root()` resolves paths (BASIRA_ROOT overrides).
+- Tests in `tests/`, CI in `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12).
+- Superseded v1 scripts moved from `src/archive/` to `archive/src-v1/`.
+- Removed `.github/workflows/deploy.yml` (deployed only `webapp/` and raced the homepage deploy). Pages now: legacy branch build + `static.yml` (whole repo).
+- Claude can push to `main` directly from Claude sessions (GitHub App installed 8 Dec 2026). The "Push state note" below is out of date.
+- Timelapse GIFs in `assets/timelapses/` (~71 MB) are not used by the site; planned move to a GitHub Release `media-v1` (Ahmed creates it; Claude sessions cannot create releases).
+
 ## Current State (as of 2026-05-05 mid-session)
 
 **Project:** Basira (بصيرة) — Saudi satellite change monitoring. Phase 1 deliverable is a portfolio-with-research-engine: cinematic homepage as table of contents (Qiddiya hero, KSP, Diriyah Gate), each linking to a real research deep-dive that answers one umbrella question with rigor. Live at https://a7zain.github.io/basira/. Repo: `a7zain/basira`. Shaped for a specific Saudi space-sector opportunity (TPM-track read). Specifics in `.private/context.md` (gitignored).
