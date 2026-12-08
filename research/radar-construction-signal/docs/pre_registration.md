@@ -1,9 +1,10 @@
-# Piece C: Pre-registration (DRAFT, not locked)
+# Piece C: Pre-registration
 
 **Project:** Basira / radar-construction-signal
 **Author:** Ahmed Zainaddin
-**Status:** DRAFT. Not locked. No data for the new sites may be pulled until this document is
-committed with status LOCKED and the site boxes below are filled in.
+**Locked:** 2026-12-08
+**Status:** Pre-registered. No Sentinel data for these sites has been read. No execution before
+this document is committed.
 
 ## Question
 
@@ -27,24 +28,32 @@ test may fail. A failure ships as the result.
 
 Qiddiya, King Salman Park and Diriyah Gate are excluded: their data shaped the hypotheses.
 
+Boxes come from OpenStreetMap geometry (queried 2026-12-08 through Nominatim and Overpass) and
+public news, never from Sentinel imagery. Box = (lon_min, lat_min, lon_max, lat_max), WGS84.
+
 Active sites (construction start reported in public sources, inside the window):
 
-| Key | Site | Reported start | Source | Box (lon_min, lat_min, lon_max, lat_max) |
+| Key | Site | Box | Reported start used for H1 | Sources |
 |---|---|---|---|---|
-| new_murabba | New Murabba / Mukaab excavation, NW Riyadh | groundwork Oct 2023; excavation 86% by late 2024 | AGBI Oct 2023; Saudi Gazette / Argaam 2024 | TBD from published site plan |
-| expo_2030 | Expo 2030 Riyadh site | construction reported begun by Apr 2026 | Gulf News 15 Apr 2026 | TBD |
-| ksia_runway3 | King Salman International Airport, third runway | works begun ~Dec 2025 | MEED 31 Dec 2025 | TBD |
-| (one more, optional) | | | | |
+| mukaab | Mukaab excavation, New Murabba, NW Riyadh | 46.5657, 24.8057, 46.5725, 24.8115 | 2023-10 | OSM way 1360102817 ("Mukaab", landuse=construction); AGBI Oct 2023 (groundwork begins, excavation contract to China Harbour); Saudi Gazette / Argaam late 2024 (excavation 86% complete) |
+| expo_2030 | Expo 2030 Riyadh site, north Riyadh | 46.6947, 24.8693, 46.7219, 24.9004 | 2026-04 | OSM way 1230049020 ("الرياض إكسبو 2030", landuse=construction); Gulf News 15 Apr 2026 (construction has begun) |
+
+The start used for Expo 2030 is the latest public date. If works began earlier, the "before"
+window already contains some construction, which biases H1 toward a null. That is accepted.
+
+Excluded before any data was read: King Salman International Airport third runway (works reported
+around Dec 2025, MEED 31 Dec 2025). No public geometry for the new runway was found in OSM, and a
+box drawn without it would be a guess.
 
 Control sites (no reported construction in the window):
 
-| Key | Site | Why | Box |
+| Key | Site | Box | Why |
 |---|---|---|---|
-| desert_control | Undisturbed desert outside Riyadh | no development | TBD |
-| built_control | Established built-up district | already built before 2020 | TBD |
+| built_control | Western Al Malaz, central Riyadh | 46.7170, 24.6500, 46.7350, 24.6680 | Residential district built decades before 2020 (OSM relation 13254461); the box avoids the Al Malaz metro station (46.7445, 24.6604) |
+| desert_control | Open desert NE of Riyadh | 47.0000, 25.1500, 47.0200, 25.1700 | No mapped development in OSM |
 
-Boxes are fixed from public maps and news before any Sentinel data for these sites is read. Each
-box is about the size of the exploratory site boxes. Their sources are recorded here at lock.
+If a public source later shows construction inside a control box during the window, that is
+reported as a finding and the control is not swapped.
 
 ## Data and method (fixed, same as the exploratory note)
 
@@ -65,8 +74,9 @@ box is about the size of the exploratory site boxes. Their sources are recorded 
 - **H3 (disagreement):** Pearson r(VV, BSI) is negative at active sites. Reported with n; no
   threshold, descriptive.
 
-**Primary result:** the radar construction signal holds if H1 passes at all but at most one active
-site AND both controls pass their H2 band. Anything else is a null result and ships as one.
+**Primary result:** the radar construction signal holds if H1 passes at both active sites AND both
+controls pass their H2 band. Anything else is a null result and ships as one. With two active
+sites this is a small test; the memo says so.
 
 ## Halts (pre-registered, reported as findings)
 
