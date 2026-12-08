@@ -95,6 +95,13 @@ STAGES: list[Stage] = [
           "Composite hotspot score per grid cell"),
     Stage("ndvi-cells", "basira.ndvi.cell_timeseries:main", "ndvi",
           "NDVI series and onset dates for hotspot cells (--all for every cell)"),
+    # ── Analysis tools (any site, any rasters) ──────────────────────────
+    Stage("series", "basira.stac:main", "tools",
+          "Monthly NDVI/BSI/... series for a site from Earth Search, no account needed"),
+    Stage("change", "basira.sar.ops:main", "tools",
+          "SAR log-ratio change between two co-registered rasters"),
+    Stage("fuse", "basira.fusion:main", "tools",
+          "Fuse optical and SAR change, with a map of which sensor decided each pixel"),
     # ── Report ──────────────────────────────────────────────────────────
     Stage("report", "basira.report:main", "report",
           "One-page analytical report PDF"),

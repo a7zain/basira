@@ -4,34 +4,29 @@
 
 Working context for all Claude sessions on Basira. Lives in repo root, not shipped to readers. Read at session start, update at session end.
 
-## Update 2026-12-08 (package restructure)
+## Current State (as of 2026-12-08)
 
-- Pipeline is now one package: `src/basira/` (`sar/`, `timelapse/`, `ndvi/`, `report.py`, `core.py`, `cli.py`). Old `src/*.py` names map to CLI stages; see `basira list` and `docs/sessions/2026-12-08.md`.
-- Install with `pip install -e ".[report,dev]"`; run stages as `basira <stage>` or `basira run sar|ndvi` from inside the repo. `basira.core.repo_root()` resolves paths (BASIRA_ROOT overrides).
-- Tests in `tests/`, CI in `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12).
-- Superseded v1 scripts moved from `src/archive/` to `archive/src-v1/`.
-- Removed `.github/workflows/deploy.yml` (deployed only `webapp/` and raced the homepage deploy). Pages now: legacy branch build + `static.yml` (whole repo).
-- Claude can push to `main` directly from Claude sessions (GitHub App installed 8 Dec 2026). The "Push state note" below is out of date.
-- Timelapse GIFs in `assets/timelapses/` (~71 MB) are not used by the site; planned move to a GitHub Release `media-v1` (Ahmed creates it; Claude sessions cannot create releases).
+**Project:** Basira (بصيرة) — Saudi satellite change monitoring. Portfolio-with-research-engine: cinematic homepage (Qiddiya hero, KSP, Diriyah Gate) linking to research deep-dives under one umbrella question. Live at https://a7zain.github.io/basira/ (legacy branch build from `main` root, plus `static.yml`). Repo `a7zain/basira` (old name `sar-change-detection` redirects). Basira is also the change-detection engine of Tayf (طيف), Ahmed's Earth-observation initiative.
 
-## Current State (as of 2026-05-05 mid-session)
+**Author rule:** every output names Ahmed Zainaddin as author.
 
-**Project:** Basira (بصيرة) — Saudi satellite change monitoring. Phase 1 deliverable is a portfolio-with-research-engine: cinematic homepage as table of contents (Qiddiya hero, KSP, Diriyah Gate), each linking to a real research deep-dive that answers one umbrella question with rigor. Live at https://a7zain.github.io/basira/. Repo: `a7zain/basira`. Shaped for a specific Saudi space-sector opportunity (TPM-track read). Specifics in `.private/context.md` (gitignored).
+**Piece B (dust-honesty):** SHIPPED (`research/dust-honesty/`, V1 at `8c83854`). NDVI bias from Sen2Cor aerosol underestimation is sub-operational at Riyadh (−0.002 NDVI per IQR AOD, 95% CI lower bound −0.003).
 
-**Piece B (dust-honesty):** SHIPPED. V1 prose at commit `8c83854` (structural-review pass complete, 6 edits applied, 4760 words, 8 sections). Headline: NDVI bias from Sen2Cor aerosol underestimation is sub-operational at Riyadh (−0.002 NDVI per IQR AOD, 95% CI lower bound −0.003). Side-finding: six independent lines of evidence that Qiddiya is contaminated by construction substrate, not aerosol.
+**Piece A (construction-substrate-by-site):** SHIPPED 2026-12-08 as a methods memo (`research/construction-substrate-by-site/memo.md`, rendered to `index.html` with pandoc; linked from the homepage). Engine closed 2026-05-10. Qiddiya substrate_primary: β_bsi = +0.6892, 95% CI [+0.34, +1.04], β × IQR = +0.0074 (dual criterion passes). KSP halted (n=12 < 20). Diriyah inconclusive, opposite sign (β_bsi = −0.3767, CI [−0.91, +0.15]). Eight halts (SA2 ×3, SA3 ×1, SA4 ×3, SA5 ×1); SA6 closed by SA3's heterogeneity arm. Separate KSP/Diriyah site pieces are optional; the memo carries their results.
 
-**Piece A (construction-substrate-by-site):** Pre-registration LOCKED at commit `afcf80c`. Six sub-questions (SA1–SA6) with halt conditions, dual criterion at SA3, pre-scoped fallbacks (SA4C, SA5B). Path: `research/construction-substrate-by-site/docs/pre_registration.md`.
+**Package:** `src/basira/` (src layout) with the `basira` command.
+- Pipeline stages (former `src/*.py`, moved with `git mv`): `sar/`, `timelapse/`, `ndvi/`, `report.py`, `core.py`. `basira list`, `basira run sar|ndvi`, `basira <stage>`. Paths resolve through `basira.core.repo_root()` (BASIRA_ROOT overrides).
+- Tools that need no account: `basira series` (Earth Search S2 monthly index series), `basira change` (SAR log-ratio on any two rasters), `basira fuse` (radar–optical fusion with a per-pixel source map).
+- Library modules: `indices`, `sar/ops`, `series` (climatology, anomalies, persistence, Theil–Sen), `scoring` (hotspot composite), `fusion`, `stac`, `rasterio_io`.
+- `src/phase1_aois.py` is a shim re-exporting `basira.timelapse.aois`, because the locked research scripts import `src.phase1_aois`. Do not edit the research scripts to fix imports.
+- Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (73, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
+- Superseded v1 scripts live in `archive/src-v1/`.
 
-**Active work:** SA1 parked. Compute script committed at `26c7cdd` (`research/construction-substrate-by-site/scripts/sa1_compute_bsi.py`), 1-month batches with timeouts and retries, 456 batches total, ETA ~3.5h at full speed. Earth Engine soft-throttle hit during execution; resume requires waiting for the sliding 24h quota window to reset. Resume command in `research/construction-substrate-by-site/scripts/sa1_run_log.md`. Outputs (per-AOI CSVs, SA1_summary.md) will be produced by the resume run.
+**SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV series for the three sites and tests radar gap-filling on held-out months. Not pre-registered; next step is a pre-registered fusion study.
 
-**SA1 execution findings (locked, surface in piece A methods prose):**
-- All three AOIs (Qiddiya, KSP, Diriyah) sit in MGRS tile 38RPN. Single-tile coverage means cross-AOI scene cadence is identical by construction.
-- HLS `filterBounds` is broken on Earth Engine for the HLS catalog. Workaround: filter by `ee.Filter.stringContains('system:index', '38RPN')`. Methods note for any future HLS-on-GEE work.
-- B8A locked as S30 NIR (855–875nm) for cross-sensor overlap with L30 OLI Band 5 (845–885nm). Documented in script docstring + SA1_summary.md when the resume run lands.
+**Repo hygiene (2026-12-08):** README rewritten; homepage placeholders replaced with real prose and links; `deploy.yml` removed (it deployed only `webapp/`); timelapse GIFs removed from the tree (still in git history before `a6b775e`, regenerable with `basira tl-render`; Claude sessions cannot create GitHub Releases); MIT LICENSE (research text and data CC BY 4.0); CITATION.cff.
 
-**SA3 implementation spec:** Locked at `research/construction-substrate-by-site/docs/sa3_implementation.md`. Reuses piece B NDVI residuals + AOD tables directly. S30-only. Pooled-with-FE headline + per-AOI heterogeneity check, both pre-registered.
-
-**Multi-city expansion** parked on `wip/phase5-multicity`. Not active; deferred post-piece-A.
+**Multi-city expansion** parked on `wip/phase5-multicity`.
 
 ## Piece A Umbrella Question (Locked)
 
@@ -65,7 +60,7 @@ Scope conditional pre-registered: piece A has no external ground-truth label set
 
 **End-of-session ritual:** Full file replacements for `CLAUDE.md` + dated `docs/sessions/YYYY-MM-DD.md`. Ahmed overwrites local, commits, pushes, clicks "Sync now" in Project.
 
-**Push state note:** HTTPS pushes from Claude Code session blocked on credentials. Ahmed runs `git push origin main` from his shell after Claude Code commits land locally.
+**Push state note:** Since 2026-12-08 the Claude GitHub App is installed on `a7zain/basira`, so Claude sessions push to `main` directly. Releases and repo settings cannot be changed from a Claude session. Two Claude sessions worked on `main` the same evening: always `git fetch` before starting and rebase, never force-push.
 
 ## Worktree Hygiene Warning
 
@@ -78,9 +73,10 @@ Claude Code has historically created silent worktrees and reported success while
 - Google Earth Engine: project `basira-494617` (HLS S30/L30, MERRA-2, CAMS, TROPOMI)
 
 **Processing:**
-- Python, rasterio, `sarsat` conda environment (`/opt/anaconda3/envs/sarsat/bin/python`)
+- Python, rasterio, `sarsat` conda environment (`/opt/anaconda3/envs/sarsat/bin/python`); `pip install -e ".[stac,report,dev]"`
 - Piece B engine: `research/dust-honesty/scripts/` (61 .py files, full pre-reg + findings chain)
-- Piece A engine: `research/construction-substrate-by-site/` (initialized; SA1 in progress)
+- Piece A engine: `research/construction-substrate-by-site/` (closed; memo shipped)
+- Fusion note: `research/sar-optical-fusion/` (exploratory)
 
 **Site & deployment:**
 - Static HTML/CSS/JS, Leaflet.js, Chart.js 4.4.1
@@ -97,6 +93,10 @@ Claude Code has historically created silent worktrees and reported success while
 
 ## Recent Commit Trail
 
+- 2026-12-08: piece A memo, analysis tools, fusion note, licence, README (see `docs/sessions/2026-12-08.md`)
+- `633673c` package the pipeline as `basira` with one CLI, tests and CI
+- `6f46744` site and README: placeholders replaced, links fixed
+- `023cd3a` piece A: prose skeleton revised post-engine-close
 - `26c7cdd` piece A SA1: compute script committed, EE quota throttle parked execution
 - `afcf80c` piece A: pre-registration locked (SA1–SA6)
 - `8c83854` piece B: structural-review pass (6 edits, V1 ships)

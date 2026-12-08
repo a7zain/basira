@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Basira's code, data or findings, please cite it as below."
+title: "Basira (بصيرة): honest change monitoring of Saudi Arabia from free Sentinel-1 and Sentinel-2 data"
+version: "0.2.0"
+date-released: 2026-12-08
+authors:
+  - family-names: Zainaddin
+    given-names: Ahmed
+repository-code: "https://github.com/a7zain/basira"
+url: "https://a7zain.github.io/basira/"
+license: MIT
+keywords:
+  - remote sensing
+  - Sentinel-1
+  - Sentinel-2
+  - SAR
+  - change detection
+  - Saudi Arabia
+  - Vision 2030
+abstract: >-
+  Basira monitors Qiddiya, King Salman Park and Diriyah Gate near Riyadh from
+  Sentinel-1 radar and Sentinel-2 optical imagery, 2020-2026, and tests which
+  apparent changes are real. Pre-registered studies found that airborne dust
+  barely biases NDVI over Riyadh, and that part of Qiddiya's apparent greening
+  is exposed construction ground.

@@ -7,7 +7,7 @@ Basira watches three Vision 2030 sites around Riyadh (Qiddiya, King Salman Park 
 [![Tests](https://github.com/a7zain/basira/actions/workflows/tests.yml/badge.svg)](https://github.com/a7zain/basira/actions/workflows/tests.yml)
 
 **Live site:** https://a7zain.github.io/basira/
-**Author:** Ahmed Zainaddin · [LinkedIn](https://www.linkedin.com/in/ahmed-zainaddin)
+**Author:** Ahmed Zainaddin · [LinkedIn](https://www.linkedin.com/in/ahmed-zainaddin) · License: MIT (code), CC BY 4.0 (research text and data) · [How to cite](CITATION.cff)
 
 ---
 
@@ -16,51 +16,88 @@ Basira watches three Vision 2030 sites around Riyadh (Qiddiya, King Salman Park 
 | Study | Question | Result |
 |---|---|---|
 | [Dust honesty](https://a7zain.github.io/basira/research/dust-honesty/) (complete) | Does airborne dust inflate Sentinel-2 vegetation readings over Riyadh? | No, not in practice. The bias is about −0.002 NDVI across the normal range of dust (aerosol optical depth), too small to matter. |
-| Construction substrate (analysis complete, write-up in progress) | Is the apparent "greening" at construction sites really bare construction ground? | **Qiddiya: yes.** More exposed bare ground goes with a higher vegetation reading (slope +0.69, 95% CI +0.34 to +1.04). King Salman Park: too few clear scenes to test (49). Diriyah: inconclusive. |
+| [Construction ground](https://a7zain.github.io/basira/research/construction-substrate-by-site/) (complete) | Is the apparent "greening" at construction sites really bare construction ground? | **Qiddiya: yes.** More exposed bare ground goes with a higher vegetation reading (slope +0.69, 95% CI +0.34 to +1.04; the effect passes the 0.005 NDVI threshold that matters). King Salman Park: too few clear scenes to test. Diriyah: inconclusive. |
+| [Radar–optical fusion](research/sar-optical-fusion/) (exploratory) | Can Sentinel-1 radar fill the months that cloud or dust make unusable? | Monthly series for all three sites, with a held-out test of the gap-filling. |
 
-Both studies were pre-registered: the questions, tests and stop rules were written and committed before the analysis ran. When data ran short, the work stopped and the stop is reported as a result. The documents are in [`research/`](research/).
+The first two studies were pre-registered: the questions, tests and stop rules were written and committed before the analysis ran. When data ran short, the work stopped and the stop is reported as a result. The documents are in [`research/`](research/).
 
 ## What the pipeline does
 
 - **Sentinel-2 monthly time series:** 76 cloud-screened monthly scenes, Jan 2020 to Apr 2026, at 10–20 m.
 - **Sentinel-1 SAR change detection:** ground-control-point geometric correction, Lee speckle filter, log-ratio change between dates, K-means classes.
 - **Vegetation analytics:** per-pixel NDVI time series, monthly climatology, anomaly flags (|z| > 2), hotspot ranking.
+- **Radar–optical fusion:** an audited change map that records which sensor decided each pixel, plus radar gap-filling for unusable optical months.
 - **Research engines:** HLS (harmonized Landsat–Sentinel) on Google Earth Engine, plus MERRA-2, CAMS and TROPOMI aerosol records.
 - **Outputs:** quarterly timelapses, before/after sliders, a static site with no backend.
+
+## Install
+
+```bash
+pip install -e ".[stac,report]"    # the `basira` command, credential-free Sentinel access, PDF report
+basira list                        # every stage and tool
+```
+
+For development: `pip install -e ".[stac,report,dev]"`, then `pytest` and `ruff check .`. The tests use synthetic data, need no network, and run on every push.
+
+## Use
+
+**Tools that need no account** (any site, any rasters):
+
+```bash
+basira series qiddiya --index ndvi --start 2020-01-01 --end 2026-04-30 --out qiddiya_ndvi.csv
+basira series qiddiya --index bsi --out qiddiya_bsi.csv
+basira change before_vv.tif after_vv.tif --linear --out change.tif     # SAR log-ratio, ±3 dB
+basira fuse --optical-before a.tif --optical-after b.tif \
+            --sar-before c.tif --sar-after d.tif --linear --out fused.tif
+```
+
+`basira series` reads Sentinel-2 Level-2A from Earth Search with HTTP range requests and keeps one best scene per month. Months that cloud makes unusable stay in the output as gaps. Sentinel-1 RTC radar comes from Microsoft Planetary Computer (`basira.stac.search_s1_rtc`).
+
+**The original pipelines** need a free Copernicus Data Space account with a Sentinel Hub OAuth client in `.env` (see `.env.example`):
+
+```bash
+basira run sar                     # Sentinel-1: preprocess -> change -> classes -> validation sites
+basira run ndvi                    # Sentinel-2: monthly scenes -> NDVI -> anomalies -> hotspots
+basira tl-download --aoi qiddiya_core --start 2020-01 --end 2026-04
+basira tl-render --aoi qiddiya_core --format mp4
+basira sar-detect --threshold 2.5  # any single stage, with its own options
+```
+
+Run these from inside the repository; outputs go to `data/`, `outputs/` and `webapp/data/`.
+
+**From Python:**
+
+```python
+from basira import fusion, indices, series
+from basira.stac import index_series
+from basira.timelapse.aois import get_bbox
+
+rows = index_series(get_bbox("qiddiya_core"), "bsi", "2024-01-01", "2024-12-31")
+```
+
+| Module | What it holds |
+|---|---|
+| `basira.indices` | NDVI, NDWI, MNDWI, NBR, BSI |
+| `basira.sar.ops` | Lee filter, dB conversion, log-ratio change and change classes, as plain array functions |
+| `basira.series` | Monthly climatology, anomaly z-scores, persistence, Theil–Sen trend |
+| `basira.scoring` | Composite hotspot score (0.5 vegetation loss, 0.4 change, 0.1 anomaly) |
+| `basira.fusion` | Radar–optical change fusion and gap-filling, with a per-pixel source map |
+| `basira.stac` | Earth Search (Sentinel-2) and Planetary Computer (Sentinel-1 RTC) access |
+| `basira.sar`, `basira.ndvi`, `basira.timelapse`, `basira.report` | The pipeline stages that built the site and the Riyadh dashboard |
 
 ## Repository layout
 
 ```
 index.html, css/, js/, assets/   Public site (GitHub Pages)
-research/                        Pre-registered research pieces, scripts and write-ups
-src/basira/                      The pipeline as one Python package
-  sar/                           Sentinel-1 preprocessing, log-ratio change, classes
-  timelapse/                     Per-site Sentinel-2 monthly series and timelapses
-  ndvi/                          Riyadh NDVI time series, anomalies, hotspots
-  cli.py                         The `basira` command
-tests/                           Unit tests (run on every push)
+research/                        Research pieces: pre-registrations, scripts, write-ups
+src/basira/                      The Python package and the `basira` command
+  sar/  timelapse/  ndvi/        Pipeline stages
+src/phase1_aois.py               Shim so the locked research scripts can still import src.phase1_aois
+tests/                           Unit tests
 webapp/                          Earlier Riyadh dashboard (Leaflet)
 archive/                         Superseded first-version scripts, kept for reference
 docs/                            Design notes and session logs
 ```
-
-## Run it
-
-Python 3.11+, a free Copernicus Data Space account with a Sentinel Hub OAuth client, and (for the research engines) a Google Earth Engine project.
-
-```bash
-pip install -e ".[report]"     # installs the `basira` command
-cp .env.example .env           # add your Sentinel Hub client ID and secret
-
-basira list                    # every stage, grouped by pipeline
-basira run sar                 # Sentinel-1: preprocess -> change -> classes -> validation sites
-basira run ndvi                # Sentinel-2: monthly scenes -> NDVI -> anomalies -> hotspots
-basira tl-download --aoi qiddiya_core --start 2020-01 --end 2026-04
-basira tl-render --aoi qiddiya_core --format mp4
-basira sar-detect --threshold 2.5   # any single stage, with its own options
-```
-
-Run commands from inside the repository; outputs go to `data/`, `outputs/` and `webapp/data/` as before. For development: `pip install -e ".[report,dev]"`, then `pytest` and `ruff check .`.
 
 ## Limits
 
@@ -71,8 +108,8 @@ Run commands from inside the repository; outputs go to `data/`, `outputs/` and `
 
 ## Next
 
-1. Write up the construction-substrate study (methods memo plus site pieces).
-2. Fuse radar and optical data month by month, so dust and cloud stop leaving gaps.
+1. Pre-register a fusion study that tests radar gap-filling against held-out clear months.
+2. Map construction phases per parcel instead of per site (piece A showed that site averages wash them out).
 3. Use Basira as the change-detection engine for the Tayf case studies (gas flares, mangroves), on the same code.
 
 ---
