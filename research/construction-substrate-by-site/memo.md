@@ -10,7 +10,7 @@ date: 2026-12-08
 
 ## §0 — Summary
 
-Sentinel-2 shows Qiddiya, an entertainment city being built on desert west of Riyadh, gaining vegetation index (NDVI) between 2020 and 2026, even though no new water reaches most of the site. Piece B tested whether airborne dust explains that. It does not: dust moves NDVI by about −0.002 across its normal range. This piece tests the other explanation, which is bare construction ground (graded fill, earthworks and exposed rock).
+Sentinel-2 shows Qiddiya, an entertainment city being built on desert west of Riyadh, gaining vegetation index (NDVI) between 2020 and 2026, even though no new water reaches most of the site. [Piece B](../dust-honesty/) tested whether airborne dust explains that. It does not: dust moves NDVI by about −0.002 across its normal range. This piece tests the other explanation, which is bare construction ground (graded fill, earthworks and exposed rock).
 
 **At Qiddiya, it does.** In months with more exposed bare ground, the NDVI reading is higher once season and dust are accounted for. The slope is +0.69 NDVI-residual units per unit of the Bare Soil Index (BSI), with a 95% interval of +0.34 to +1.04. Across the normal range of bare ground, that adds up to +0.0074 NDVI. The effect is statistically clear and also larger than the 0.005 threshold piece B set as the smallest change that matters for monitoring. Both pre-registered tests pass.
 
@@ -72,10 +72,12 @@ Two criteria had to pass, both pre-registered:
 
 | | BSI coefficient | 95% interval | Effect over normal BSI range | Verdict |
 |---|---|---|---|---|
-| Pooled, three sites | n/a | n/a | +0.00131 | inconclusive |
+| Pooled, three sites | — | — | +0.00131 | inconclusive |
 | **Qiddiya** | **+0.6892** | **+0.34 to +1.04** | **+0.0074** | **bare ground drives the signal** |
-| King Salman Park | n/a | n/a | n/a | halted: 12 usable months (floor 20) |
+| King Salman Park | — | — | — | halted: 12 usable months (floor 20) |
 | Diriyah Gate | −0.3767 | −0.91 to +0.15 | −0.0044 | inconclusive, opposite sign |
+
+A dash means the value was not computed, either because the step halted or because only the pooled effect is reported.
 
 The pooled result fails because Diriyah's negative estimate cancels Qiddiya's positive one. That is exactly the case the per-site arm was built to catch. At Qiddiya both criteria pass. With piece B's dust result, that closes the question. The apparent greening at Qiddiya is partly the satellite reading exposed construction ground, not plants.
 

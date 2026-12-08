@@ -83,6 +83,7 @@ rows = index_series(get_bbox("qiddiya_core"), "bsi", "2024-01-01", "2024-12-31")
 | `basira.scoring` | Composite hotspot score (0.5 vegetation loss, 0.4 change, 0.1 anomaly) |
 | `basira.fusion` | Radar–optical change fusion and gap-filling, with a per-pixel source map |
 | `basira.stac` | Earth Search (Sentinel-2) and Planetary Computer (Sentinel-1 RTC) access |
+| `basira.detectors` | Detectors shared with the Tayf case studies: Sentinel-2 gas-flare hotspots, site persistence, shore vegetation (mangrove) mask |
 | `basira.sar`, `basira.ndvi`, `basira.timelapse`, `basira.report` | The pipeline stages that built the site and the Riyadh dashboard |
 
 ## Repository layout
@@ -110,7 +111,7 @@ docs/                            Design notes and session logs
 
 1. Pre-register a fusion study that tests radar gap-filling against held-out clear months.
 2. Map construction phases per parcel instead of per site (piece A showed that site averages wash them out).
-3. Use Basira as the change-detection engine for the Tayf case studies (gas flares, mangroves), on the same code.
+3. Run the Tayf case studies (gas flares, Tarut Bay mangroves) directly from `basira.detectors`, so one tested codebase serves both projects.
 
 ---
 

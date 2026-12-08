@@ -17,9 +17,9 @@ Working context for all Claude sessions on Basira. Lives in repo root, not shipp
 **Package:** `src/basira/` (src layout) with the `basira` command.
 - Pipeline stages (former `src/*.py`, moved with `git mv`): `sar/`, `timelapse/`, `ndvi/`, `report.py`, `core.py`. `basira list`, `basira run sar|ndvi`, `basira <stage>`. Paths resolve through `basira.core.repo_root()` (BASIRA_ROOT overrides).
 - Tools that need no account: `basira series` (Earth Search S2 monthly index series), `basira change` (SAR log-ratio on any two rasters), `basira fuse` (radar–optical fusion with a per-pixel source map).
-- Library modules: `indices`, `sar/ops`, `series` (climatology, anomalies, persistence, Theil–Sen), `scoring` (hotspot composite), `fusion`, `stac`, `rasterio_io`.
+- Library modules: `indices`, `sar/ops`, `series` (climatology, anomalies, persistence, Theil–Sen), `scoring` (hotspot composite), `fusion`, `stac`, `rasterio_io`, `detectors` (Tayf: flare hotspots, site persistence, shore-vegetation mask, sea mask).
 - `src/phase1_aois.py` is a shim re-exporting `basira.timelapse.aois`, because the locked research scripts import `src.phase1_aois`. Do not edit the research scripts to fix imports.
-- Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (73, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
+- Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (77, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
 - Superseded v1 scripts live in `archive/src-v1/`.
 
 **SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV series for the three sites and tests radar gap-filling on held-out months. Not pre-registered; next step is a pre-registered fusion study.
