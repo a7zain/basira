@@ -9,7 +9,7 @@
 
 - `index.html` at repo root — single file, all CSS and JS inline, no framework
 - Google Fonts linked (Playfair Display + Inter, no self-hosting)
-- `assets/timelapses/` — copies of the three GIFs and preview PNGs from `outputs/phase1/`
+- `assets/timelapses/` — preview PNGs. The three full GIFs (71 MB) were removed from the tree on 2026-12-08; recover with `git checkout 633673c -- assets/timelapses/` or rebuild with `basira tl-render --aoi <site> --format gif`.
 - All 8 chapters from `docs/site_spec.md` scaffolded:
   - **Ch 0** — full-viewport black, Qiddiya GIF letterboxed 16:9, title + tagline fade at 3s/5s, down-arrow
   - **Ch 1** — off-white, large serif text, spec template prose verbatim marked `[DRAFT]`
