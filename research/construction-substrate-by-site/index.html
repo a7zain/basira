@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is Qiddiya's greening really construction ground? — Basira research</title>
+  <meta name="description" content="Piece A: at Qiddiya, exposed construction ground raises Sentinel-2 NDVI (BSI coefficient +0.69, 95% CI +0.34 to +1.04). Pre-registered, with eight halts reported as findings.">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1 id="piece-a-is-qiddiyas-greening-really-construction-ground">Piece A
+— Is Qiddiya’s “greening” really construction ground?</h1>
+<p><em>Ahmed Zainaddin · Basira research · methods memo · analysis
+closed 10 May 2026, written up 8 December 2026</em></p>
+<h2 id="summary">§0 — Summary</h2>
+<p>Sentinel-2 shows Qiddiya, an entertainment city being built on desert
+west of Riyadh, gaining vegetation index (NDVI) between 2020 and 2026,
+even though no new water reaches most of the site. Piece B tested
+whether airborne dust explains that. It does not: dust moves NDVI by
+about −0.002 across its normal range. This piece tests the other
+explanation, which is bare construction ground (graded fill, earthworks
+and exposed rock).</p>
+<p><strong>At Qiddiya, it does.</strong> In months with more exposed
+bare ground, the NDVI reading is higher once season and dust are
+accounted for. The slope is +0.69 NDVI-residual units per unit of the
+Bare Soil Index (BSI), with a 95% interval of +0.34 to +1.04. Across the
+normal range of bare ground, that adds up to +0.0074 NDVI. The effect is
+statistically clear and also larger than the 0.005 threshold piece B set
+as the smallest change that matters for monitoring. Both pre-registered
+tests pass.</p>
+<p>The result does not carry over to the other two sites. King Salman
+Park had too few usable months to test (12, against a floor of 20). At
+Diriyah Gate the estimate points the other way and its interval crosses
+zero, so it is inconclusive.</p>
+<p>Eight pre-registered stop rules fired along the way. They are
+reported below as results, because most of them say something about the
+data itself, especially about how thin the harmonized Landsat–Sentinel
+record is over this part of Saudi Arabia.</p>
+<h2 id="design">§1 — Design</h2>
+<p>The question, fixed before any analysis on 4 May 2026 (commit
+<code>afcf80c</code>):</p>
+<blockquote>
+<p>Does substrate-aware L30+S30 fusion reduce false-positive change
+detections at active-construction Vision 2030 sites relative to
+S30-alone?</p>
+</blockquote>
+<p>S30 and L30 are the Sentinel-2 and Landsat 8/9 halves of NASA’s
+Harmonized Landsat Sentinel-2 product (HLS). All three sites fall in a
+single tile, MGRS 38RPN, so every site sees exactly the same satellite
+overpasses.</p>
+<p>The work was split into six sub-questions, each with its own stop
+rule:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Question</th>
+<th>Stop rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SA1</td>
+<td>What does bare ground look like at each site (BSI per scene)?</td>
+<td>fewer than 5 clear bare-ground scenes per sensor</td>
+</tr>
+<tr class="even">
+<td>SA2</td>
+<td>Can each site be split into construction phases from BSI?</td>
+<td>BSI variance below 0.005</td>
+</tr>
+<tr class="odd">
+<td>SA3</td>
+<td>Does BSI predict the NDVI anomaly once dust is controlled?</td>
+<td>fewer than 20 usable months at a site</td>
+</tr>
+<tr class="even">
+<td>SA4</td>
+<td>Does Landsat’s SWIR band separate bare ground from plants better
+than Sentinel-2 alone?</td>
+<td>Landsat on fewer than 50% of Sentinel-2 dates (±1 day)</td>
+</tr>
+<tr class="odd">
+<td>SA5</td>
+<td>Does a bare-ground mask cut false change alarms by at least
+30%?</td>
+<td>fewer than 15 known-contamination months at Qiddiya</td>
+</tr>
+<tr class="even">
+<td>SA6</td>
+<td>Does the Qiddiya result hold at the other two sites?</td>
+<td>(see §5)</td>
+</tr>
+</tbody>
+</table>
+<p>The piece has no external ground truth of what was actually built.
+Its claims are therefore of the form “the pipeline behaves differently
+here”, not “this is the real surface change”.</p>
+<p>One amendment was made under the dated rules (Amendment 01, 9 May
+2026). When SA2 halted, later steps that needed SA2’s top quartile used
+SA1’s 75th-percentile bare-ground flag instead. That is the same cut
+point, so the substitution changes nothing of substance.</p>
+<h2 id="bare-ground-site-by-site-sa1-sa2">§2 — Bare ground, site by site
+(SA1, SA2)</h2>
+<p>The Bare Soil Index is BSI = ((SWIR + Red) − (NIR + Blue)) / ((SWIR +
+Red) + (NIR + Blue)). For Sentinel-2 the bands are B11, B4, B8A and B2;
+for Landsat they are B6, B4, B5 and B2. B8A is used for NIR so that the
+two sensors cover the same 855–885 nm window.</p>
+<p>The 75th-percentile BSI, the threshold for a “bare-ground month”,
+already separates the sites:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Site</th>
+<th>75th-percentile BSI</th>
+<th>Clear Sentinel-2 scenes (cloud &lt; 10%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qiddiya</td>
+<td>+0.1834</td>
+<td>128</td>
+</tr>
+<tr class="even">
+<td>King Salman Park</td>
+<td>+0.1498</td>
+<td>49</td>
+</tr>
+<tr class="odd">
+<td>Diriyah Gate</td>
+<td>+0.1432</td>
+<td>282</td>
+</tr>
+</tbody>
+</table>
+<p>Qiddiya’s bare-ground threshold is 28% higher than Diriyah’s at the
+same percentile. The bare-ground signal is visible before any
+inferential test.</p>
+<p>SA2 halted at all three sites. Averaged over each site’s box, BSI
+varies 50 to 100 times less than the pre-registered threshold (variance
+0.000099 at Qiddiya, 0.000052 at King Salman Park and 0.000055 at
+Diriyah). Construction phases cannot be recovered from a site-wide
+average, because grading in one corner and landscaping in another cancel
+out. That is a finding about spatial scale: phase mapping has to work
+per parcel, not per site.</p>
+<h2 id="the-mechanism-test-at-qiddiya-sa3">§3 — The mechanism test at
+Qiddiya (SA3)</h2>
+<p>The model, fixed in advance (<code>sa3_implementation.md</code>,
+commit <code>8468395</code>):</p>
+<p><code>NDVI residual ~ BSI + dust + site fixed effects</code>, with
+HC3 robust standard errors.</p>
+<p>The NDVI residual is each month’s NDVI minus that site’s average for
+the same calendar month (the climatology from piece B). Dust is MERRA-2
+dust optical depth (DUEXTTAU). Sentinel-2 (S30) scenes only.</p>
+<p>Two criteria had to pass, both pre-registered:</p>
+<ol type="1">
+<li><strong>Significance:</strong> the 95% interval for the BSI
+coefficient excludes zero.</li>
+<li><strong>Magnitude:</strong> coefficient × interquartile range of BSI
+is above 0.005 NDVI, the smallest change piece B defined as mattering
+for monitoring.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>BSI coefficient</th>
+<th>95% interval</th>
+<th>Effect over normal BSI range</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pooled, three sites</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>+0.00131</td>
+<td>inconclusive</td>
+</tr>
+<tr class="even">
+<td><strong>Qiddiya</strong></td>
+<td><strong>+0.6892</strong></td>
+<td><strong>+0.34 to +1.04</strong></td>
+<td><strong>+0.0074</strong></td>
+<td><strong>bare ground drives the signal</strong></td>
+</tr>
+<tr class="odd">
+<td>King Salman Park</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>n/a</td>
+<td>halted: 12 usable months (floor 20)</td>
+</tr>
+<tr class="even">
+<td>Diriyah Gate</td>
+<td>−0.3767</td>
+<td>−0.91 to +0.15</td>
+<td>−0.0044</td>
+<td>inconclusive, opposite sign</td>
+</tr>
+</tbody>
+</table>
+<p>The pooled result fails because Diriyah’s negative estimate cancels
+Qiddiya’s positive one. That is exactly the case the per-site arm was
+built to catch. At Qiddiya both criteria pass. With piece B’s dust
+result, that closes the question. The apparent greening at Qiddiya is
+partly the satellite reading exposed construction ground, not
+plants.</p>
+<p>Why would bare ground raise NDVI? A plausible account is that fresh
+fill and crushed rock reflect more strongly in the near-infrared than
+the darker desert surface they replace. That pushes NDVI up a little
+without any vegetation. This piece measures the effect but does not test
+the mineral cause, which is out of scope (§6).</p>
+<h2 id="the-cross-sensor-and-operational-tests-halted-sa4-sa5">§4 — The
+cross-sensor and operational tests halted (SA4, SA5)</h2>
+<p><strong>SA4: Landsat coverage.</strong> The paired Sentinel-2/Landsat
+design needed a Landsat scene within ±1 day of at least half of
+Sentinel-2’s dates. The real shares were 16.4% at Qiddiya, 20.4% at King
+Salman Park and 18.8% at Diriyah, so it halted at all three. This is a
+property of the sensor schedule at tile 38RPN, not of any one site: the
+harmonized record is structurally thin here, whichever sensor is denser.
+The pre-scoped fallback (SA4C, native Landsat pairs) was not run,
+because it needs its own pre-registration.</p>
+<p><strong>SA5: false-alarm test.</strong> The operational test compares
+a plain Sentinel-2 change detector with one that masks bare-ground
+months. It needed at least 15 “known contamination” months at Qiddiya:
+months flagged both by piece B’s vegetation-ramp test (V4) and by the
+SA1 bare-ground flag. There were 10, so it halted.</p>
+<p>The reason is itself the third piece of evidence. V4 fires when NDVI
+rises the way real vegetation does. At Qiddiya, bare ground raises NDVI
+<em>without</em> that pattern, so the two flags rarely coincide. The
+bare-ground signal ate the overlap the test depended on. SA5B, the
+fallback with a wider window, was not run, because it needs its own
+pre-registration.</p>
+<h2 id="generalization-sa6">§5 — Generalization (SA6)</h2>
+<p>SA6 asked whether the Qiddiya result holds at the other sites. SA3’s
+per-site arm had already run exactly that analysis, so SA6 was closed on
+10 May 2026 without new computation (commit <code>a9a4f8e</code>):</p>
+<ul>
+<li><strong>King Salman Park:</strong> not testable. It had only 49
+clear scenes against 128 and 282 at the other sites, on identical
+overpasses, and 12 usable months after matching with dust data.</li>
+<li><strong>Diriyah Gate:</strong> inconclusive, with the opposite sign.
+One hypothesis is that finished, landscaped surfaces couple BSI and NDVI
+differently from active earthworks. That is a hypothesis, not a
+claim.</li>
+<li><strong>Qiddiya:</strong> confirmed by both criteria. This is a
+single-site result.</li>
+</ul>
+<p>The bounded conclusion: bare-ground-aware change detection matters at
+sites under active construction, which Qiddiya shows. Whether it matters
+at finished or stalled sites is not answered here.</p>
+<h2 id="what-this-cannot-claim">§6 — What this cannot claim</h2>
+<ul>
+<li>There is no ground-truth survey. The contamination labels in SA5
+come from Basira’s own flags (piece B’s V4 and SA1’s bare-ground flag),
+not from an external source.</li>
+<li>It covers one region, one HLS tile and one period (2020–2026).</li>
+<li>Out of scope: SAR-optical fusion, bare-ground mineralogy (fill
+versus alluvium versus rock), and other cities.</li>
+</ul>
+<h2 id="halts-and-receipts">§7 — Halts and receipts</h2>
+<p>Eight stop rules fired: SA2 three times, SA3 once (King Salman Park),
+SA4 three times and SA5 once (Qiddiya). Each halted step was reported as
+it stood. No step was redesigned mid-run to get past its rule.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Halt</th>
+<th>Rule</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SA2 Qiddiya, King Salman Park, Diriyah</td>
+<td>BSI variance ≥ 0.005</td>
+<td>0.000099, 0.000052, 0.000055</td>
+</tr>
+<tr class="even">
+<td>SA3 King Salman Park</td>
+<td>≥ 20 usable months</td>
+<td>12</td>
+</tr>
+<tr class="odd">
+<td>SA4 Qiddiya, King Salman Park, Diriyah</td>
+<td>Landsat on ≥ 50% of dates</td>
+<td>16.4%, 20.4%, 18.8%</td>
+</tr>
+<tr class="even">
+<td>SA5 Qiddiya</td>
+<td>≥ 15 contamination months</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reproduce.</strong> The pre-registration, amendment,
+implementation spec and closure are in <a
+href="https://github.com/a7zain/basira/tree/main/research/construction-substrate-by-site/docs"><code>docs/</code></a>,
+and the scripts are in <a
+href="https://github.com/a7zain/basira/tree/main/research/construction-substrate-by-site/scripts"><code>scripts/</code></a>.
+SA1 runs on Google Earth Engine in about 7 hours. SA3 to SA5 take under
+a minute each over SA1’s outputs. Halt receipts are written to
+<code>data/halts/</code>, which is regenerated from the locked HLS
+catalog rather than committed.</p>
+<p><strong>Cite.</strong> Zainaddin, A. (2026). <em>Piece A: Is
+Qiddiya’s “greening” really construction ground?</em> Basira research.
+https://a7zain.github.io/basira/research/construction-substrate-by-site/</p>
+
+    </article>
+  </main>
+</body>
+</html>
