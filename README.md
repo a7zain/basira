@@ -1,130 +1,67 @@
 # Basira (بصيرة)
 
-**Saudi satellite change monitoring — a technical prototype**
+**What can free satellite data honestly say about Saudi Arabia's transformation?**
 
-Basira means *insight* in Arabic. This repository is an active prototype: 
-Sentinel-1 SAR and Sentinel-2 optical imagery processed into change 
-detection, vegetation time series, and an interactive web dashboard 
-covering Riyadh, Saudi Arabia.
+Basira watches three Vision 2030 sites around Riyadh (Qiddiya, King Salman Park and Diriyah Gate) from Sentinel-1 radar and Sentinel-2 optical imagery, every month from January 2020 to April 2026. It then tests which of the changes it sees are real and which come from dust, bare construction ground or gaps in the data.
 
-The project is in an active pivot toward Vision 2030 megaproject 
-monitoring. See `basira_master_plan.md` for the current direction.
-
-**Live dashboard:** https://a7zain.github.io/sar-change-detection/
-**Status:** Active. Focused scope.
+**Live site:** https://a7zain.github.io/basira/
+**Author:** Ahmed Zainaddin · [LinkedIn](https://www.linkedin.com/in/ahmed-zainaddin)
 
 ---
 
-## What this project does today
+## Results so far
 
-- Processes **76 monthly Sentinel-2 scenes** (Jan 2020 – Apr 2026) over 
-  Riyadh at 20m resolution
-- Runs a **Sentinel-1 SAR change detection pipeline** — GCP correction, 
-  Lee speckle filter, log-ratio change detection, K-means classification
-- Computes **per-pixel NDVI time series** with anomaly detection and 
-  hotspot ranking
-- Renders a **Leaflet-based interactive dashboard** with greening maps, 
-  before/after sliders, per-cell charts, and auto-generated PDF reports
-- Is deployed live via **GitHub Pages** — no backend, all static
+| Study | Question | Result |
+|---|---|---|
+| [Dust honesty](https://a7zain.github.io/basira/research/dust-honesty/) (complete) | Does airborne dust inflate Sentinel-2 vegetation readings over Riyadh? | No, not in practice. The bias is about −0.002 NDVI across the normal range of dust (aerosol optical depth), too small to matter. |
+| Construction substrate (analysis complete, write-up in progress) | Is the apparent "greening" at construction sites really bare construction ground? | **Qiddiya: yes.** More exposed bare ground goes with a higher vegetation reading (slope +0.69, 95% CI +0.34 to +1.04). King Salman Park: too few clear scenes to test (49). Diriyah: inconclusive. |
 
-## What it's becoming
+Both studies were pre-registered: the questions, tests and stop rules were written and committed before the analysis ran. When data ran short, the work stopped and the stop is reported as a result. The documents are in [`research/`](research/).
 
-A scoped technical deliverable focused on three Vision 2030 megaprojects:
+## What the pipeline does
 
-- **Qiddiya** — hero demo, dense construction activity
-- **King Salman Park** — vegetation establishment and landscape change
-- **Diriyah Gate** — heritage-adjacent, subtler change patterns
+- **Sentinel-2 monthly time series:** 76 cloud-screened monthly scenes, Jan 2020 to Apr 2026, at 10–20 m.
+- **Sentinel-1 SAR change detection:** ground-control-point geometric correction, Lee speckle filter, log-ratio change between dates, K-means classes.
+- **Vegetation analytics:** per-pixel NDVI time series, monthly climatology, anomaly flags (|z| > 2), hotspot ranking.
+- **Research engines:** HLS (harmonized Landsat–Sentinel) on Google Earth Engine, plus MERRA-2, CAMS and TROPOMI aerosol records.
+- **Outputs:** quarterly timelapses, before/after sliders, a static site with no backend.
 
-With a **SAR-optical fusion** approach for dust-robust monitoring, and 
-a technical memo documenting the approach, decisions, and limitations.
+## Repository layout
 
----
-
-## Repository structure
-src/                    Active pipeline scripts
-src/archive/            Superseded scripts (preserved with git history)
-webapp/                 Leaflet dashboard, deployed to GitHub Pages
-docs/                   Active documentation
-docs/archive/           Historical phase notes and session logs
-data/                   Raw and processed satellite imagery (gitignored)
-outputs/                Generated artifacts (gitignored)
-cities/                 City configuration files (multi-city work, parked)
-
-Historical work is preserved under `docs/archive/` and on the 
-`wip/phase5-multicity` branch.
-
-## How to reproduce
-
-Requires Python 3.11+, a Copernicus Dataspace account, and a Sentinel 
-Hub OAuth client (both free tier).
-
-```bash
-conda create -n sarsat python=3.11
-conda activate sarsat
-pip install -r requirements.txt
-cp .env.example .env   # populate with your credentials
+```
+index.html, css/, js/, assets/   Public site (GitHub Pages)
+research/                        Pre-registered research pieces, scripts and write-ups
+src/                             Sentinel-1 / Sentinel-2 pipeline scripts
+webapp/                          Earlier Riyadh dashboard (Leaflet)
+docs/                            Design notes and session logs
 ```
 
-The core pipeline entry points:
+## Run it
 
-- `src/preprocess_v2.py` — Sentinel-1 SAR preprocessing
-- `src/change_detect_v2.py` — SAR log-ratio change detection
-- `src/phase4_download.py` — Sentinel-2 monthly time series
-- `src/phase4_green_map.py` — greening persistence map
-- `src/phase4_compute_hotspots.py` — hotspot ranking
-- `src/generate_report_pdf.py` — auto-generated technical report
+Python 3.11+, a free Copernicus Data Space account with a Sentinel Hub OAuth client, and (for the research engines) a Google Earth Engine project.
 
-The dashboard (`webapp/dashboard.html`) is a static Leaflet app; open 
-it locally or view the deployed version.
+```bash
+pip install -r requirements.txt
+cp .env.example .env      # add your Sentinel Hub client ID and secret
+python src/preprocess_v2.py       # Sentinel-1 preprocessing
+python src/change_detect_v2.py    # SAR log-ratio change detection
+python src/phase4_download.py     # Sentinel-2 monthly series
+python src/phase4_green_map.py    # vegetation persistence map
+```
 
-## Technical approach
+## Limits
 
-The current pipeline uses Sentinel-1 SAR (C-band, VV polarization) and 
-Sentinel-2 optical (L2A, cloud-masked) as complementary sensors. 
-Sentinel-1 provides weather-independent change detection; Sentinel-2 
-provides spectral information for vegetation and surface classification.
+- No ground-truth survey of the sites. Basira reports where the satellite signal behaves differently, not what was built.
+- One region (Riyadh) and three sites.
+- SAR change is relative and not calibrated to sigma-nought. K-means classes are descriptive, not labels such as "construction."
+- 10 of the 76 monthly scenes have partial coverage.
 
-**Change detection** is computed as a log-ratio of pre- and post-event 
-SAR backscatter, thresholded and classified via K-means (k=5).
+## Next
 
-**Vegetation analytics** use NDVI time series with monthly climatology 
-for anomaly detection (|z| > 2), composite scoring for hotspot 
-ranking, and temporal K-means for pixel-level classification.
-
-**Validation** is qualitative against Google Maps imagery and against 
-cross-sensor agreement between SAR-detected and optical-detected change 
-(current agreement: ~58%, indicating independent evidence of real 
-change rather than sensor artifacts).
-
-Full technical documentation is in the project memo (in preparation — 
-will be linked here when complete).
-
-## Limitations
-
-- Current scope is Riyadh; multi-city work is parked
-- 20m resolution (Sentinel-2 Level-2A)
-- 10 of 76 monthly scenes have partial coverage (diagonal nodata strips)
-- SAR change detection is relative, not radiometrically calibrated to 
-  sigma-naught
-- K-means classification labels are descriptive, not semantic — real 
-  attribution (construction vs. demolition vs. natural change) requires 
-  monthly time-series classification, which is future work
-- Dust events degrade optical returns; SAR-optical fusion to address 
-  this is in active development
-
-## About
-
-Built by Ahmed Zainaddin — electrical engineer with upstream satellite 
-systems background (KACST, SHAMS qualification model, mission analysis, 
-communications systems), deliberately building downstream capability in 
-earth observation and machine learning.
-
-The name Basira (بصيرة) means insight — chosen to reflect the project's 
-intent: making satellite data legible and useful, not just technically 
-processed.
+1. Write up the construction-substrate study (methods memo plus site pieces).
+2. Fuse radar and optical data month by month, so dust and cloud stop leaving gaps.
+3. Package the pipeline as one installable Python module with a single command-line entry point and tests.
 
 ---
 
-**Current focus:** Phase 1 deliverable targeting the three flagship 
-Vision 2030 projects named above. See `basira_master_plan.md`.
-
+Built by Ahmed Zainaddin, an electrical engineer (BS, University of Colorado Boulder) with satellite hardware experience from the SHAMS nanosatellite at KACST, building the data side of the same chain. *Basira* means insight.

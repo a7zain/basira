@@ -43,14 +43,11 @@
   <section class="chapter chapter-1" id="ch1">
     <span class="chapter-num">I.</span>
     <div class="premise">
-      <!-- PLACEHOLDER: Ahmed's premise prose, paragraph 1 -->
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. I'm an electrical engineer and I spent time at KACST on a satellite called SHAMS, learning how these instruments are built.</p>
+      <p>I'm an electrical engineer. At KACST I worked on the integration and testing of SHAMS, a Saudi nanosatellite, and learned how these instruments are built.</p>
 
-      <!-- PLACEHOLDER: Ahmed's premise prose, paragraph 2 -->
-      <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. This project is the other side of that coin — not the satellite, but what you can see with one. Three Vision 2030 projects, watched from Sentinel-2 every month from 2020 through today.</p>
+      <p>Basira is the other side of that work: not the satellite, but what you can honestly see with one. Three Vision 2030 projects around Riyadh, watched from free Sentinel-2 imagery every month from January 2020 to April 2026.</p>
 
-      <!-- PLACEHOLDER: Ahmed's premise prose, paragraph 3 -->
-      <p>Ut enim ad minim veniam, quis nostrud exercitation. Here's what they've shown me.</p>
+      <p>The pictures are the easy part. The harder question is which changes in the numbers are real, and which come from dust, bare construction ground or gaps in the data. Each chapter below shows what the satellite saw and how far the data can be trusted.</p>
     </div>
   </section>
 
@@ -123,22 +120,12 @@
          aria-label="Before-after slider, January 2020 versus April 2026"></div>
 
     <div class="aoi-prose">
-      <!-- PLACEHOLDER: Ahmed's KSP prose, paragraph 1 (~60 words) — story is greening -->
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. The story here is greening, not construction. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>King Salman Park, in central Riyadh, is planned as one of the largest urban parks in the world, on the site of the old Riyadh airbase. Here the story should be greening, not construction: lawns, trees and irrigated landscape replacing runways and bare ground.</p>
 
-      <!-- PLACEHOLDER: Ahmed's KSP prose, paragraph 2 (~60 words) -->
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>The first thing the data showed was a gap. Sentinel-2 passes over all three sites on the same days, yet King Salman Park had far fewer clear scenes: 49, against 128 at Qiddiya and 282 at Diriyah. With so few usable months, the test of whether its green signal is real could not reach the sample size set in advance, so Basira reports no verdict here rather than a weak one.</p>
     </div>
 
-    <!-- PLACEHOLDER: small chart — NDVI time series. -->
-    <figure class="aoi-chart" aria-label="NDVI time series, placeholder">
-      <div class="chart-placeholder">[ chart placeholder — NDVI time series ]</div>
-    </figure>
-
-    <p class="aoi-note"><em>
-      <!-- PLACEHOLDER: technical-honesty note for KSP. -->
-      Note: Lorem ipsum technical-honesty note specific to vegetation indices and Sentinel-2's seasonal artifacts.
-    </em></p>
+    <p class="aoi-note"><em>Note: a park under construction mixes bare soil, young irrigated planting and buildings in the same 10&ndash;20 m pixel, so a rising vegetation index here is expected and is not, by itself, evidence of how much is planted.</em></p>
   </section>
 
   <!-- ============================================================ -->
@@ -171,22 +158,12 @@
          aria-label="Before-after slider, January 2020 versus April 2026"></div>
 
     <div class="aoi-prose">
-      <!-- PLACEHOLDER: Ahmed's Diriyah prose, paragraph 1 (~60 words) — heritage-adjacent, subtler change -->
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Diriyah's change is subtler — heritage-adjacent, not a green-field build. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      <p>Diriyah Gate sits beside At-Turaif, the mud-brick UNESCO World Heritage site where the first Saudi state began. The change here is subtler than at Qiddiya: building around a heritage core along Wadi Hanifa, not a new city on graded desert.</p>
 
-      <!-- PLACEHOLDER: Ahmed's Diriyah prose, paragraph 2 (~60 words) -->
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Diriyah had the most clear scenes of the three sites. When the same bare-ground test that flagged Qiddiya was run here, it came back inconclusive, with the effect pointing the opposite way. That fits a site further along in construction, but it is a hypothesis, not a finding.</p>
     </div>
 
-    <!-- PLACEHOLDER: small chart — vegetation/built blend, TBD per CLAUDE.md open question -->
-    <figure class="aoi-chart" aria-label="Diriyah composite chart, placeholder">
-      <div class="chart-placeholder">[ chart placeholder — Diriyah composite, TBD ]</div>
-    </figure>
-
-    <p class="aoi-note"><em>
-      <!-- PLACEHOLDER: technical-honesty note — likely Diriyah cloud frequency once computed. -->
-      Note: Lorem ipsum technical-honesty note about Diriyah's cloud frequency over the 76-month window.
-    </em></p>
+    <p class="aoi-note"><em>Note: Diriyah's clear-sky record is the strongest of the three (282 scenes with under 10% cloud), so its non-result is not a data gap. The bare-ground effect seen at Qiddiya simply does not show here.</em></p>
   </section>
 
   <!-- ============================================================ -->
@@ -197,35 +174,18 @@
     <div class="methodology">
       <h2 class="display">How this was made</h2>
 
-      <!-- PLACEHOLDER: methodology long-form prose, ~500-600 words. Plain technical voice. -->
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Everything here uses free data. Sentinel-2 Level-2A gives surface reflectance at 10&ndash;20 m, roughly every five days, and Basira keeps one cloud-screened scene a month for each site from January 2020 to April 2026: 76 months. Sentinel-1 radar (C-band, VV) sees through cloud and dust. Its scenes are corrected, speckle-filtered with a Lee filter, and compared as a log-ratio to find surfaces that changed between dates. Paid imagery from Maxar or Planet was left out on purpose: the question is what open data can honestly show.</p>
 
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+      <p>The vegetation work uses NDVI time series per pixel, with a monthly climatology to flag months that are unusual for their season. The research pieces add NASA's harmonized Landsat&ndash;Sentinel product (HLS) through Google Earth Engine, plus aerosol records from MERRA-2, CAMS and TROPOMI.</p>
 
-      <p>Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Why Sentinel-2 and 10 m. Why not Maxar or Planet — deliberate scoping. What SAR-optical fusion does and why it matters in this region.</p>
+      <p>Each research question was written down before the analysis, with stop rules fixed in advance: if there is too little data to answer it, the work halts and the halt is reported as a result. The dust study tested whether airborne dust inflates the vegetation signal over Riyadh. It found the effect too small to matter in practice: about &minus;0.002 NDVI across the normal range of dust. The construction study then tested bare ground. At Qiddiya it found a clear effect: the more exposed bare ground in a month, the higher the vegetation reading (regression slope +0.69, 95% interval +0.34 to +1.04), so part of Qiddiya's apparent greening is construction ground, not plants. At King Salman Park there was too little data, and at Diriyah the result was inconclusive.</p>
 
-      <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. Sed quia non numquam eius modi tempora incidunt. What Basira deliberately does not do, and why. Scoping discipline as evidence. What I'd build next.</p>
-
-      <!-- PLACEHOLDER: figure 1 — e.g., optical vs SAR side-by-side for a cloudy month -->
-      <figure class="methodology-figure">
-        <div class="figure-placeholder">[ figure placeholder — optical vs SAR for a cloudy month ]</div>
-        <figcaption><em>Figure 1 placeholder — caption pending.</em></figcaption>
-      </figure>
-
-      <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.</p>
-
-      <!-- PLACEHOLDER: figure 2 — e.g., processing pipeline diagram -->
-      <figure class="methodology-figure">
-        <div class="figure-placeholder">[ figure placeholder — pipeline diagram ]</div>
-        <figcaption><em>Figure 2 placeholder — caption pending.</em></figcaption>
-      </figure>
-
-      <p>Vel illum qui dolorem eum fugiat quo voluptas nulla pariatur. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p>
+      <p>What Basira does not do: it has no ground-truth survey of these sites, so it says where the satellite signal behaves differently, not what was built. It covers one region and three sites. Combining radar and optical data month by month, so dust and cloud stop creating gaps, is the next step.</p>
     </div>
 
     <nav class="exit-ramps">
-      <a href="#" class="exit-ramp">Read the full technical memo (PDF) →</a>
-      <a href="#" class="exit-ramp">See the source code on GitHub →</a>
+      <a href="research/dust-honesty/" class="exit-ramp">Read the dust-honesty research →</a>
+      <a href="https://github.com/a7zain/basira" class="exit-ramp">See the source code on GitHub →</a>
     </nav>
   </section>
 
@@ -235,11 +195,9 @@
   <section class="chapter chapter-about" id="ch6">
     <span class="chapter-num">VI.</span>
     <div class="about">
-      <!-- PLACEHOLDER: Ahmed's about paragraph, ~60 words. -->
-      <p>I'm Ahmed Zainaddin. I'm based in Dammam. My background is in satellite hardware; my current interest is in what you can build with the data those satellites return. Basira is one answer to that question.</p>
+      <p>I'm Ahmed Zainaddin, based in Saudi Arabia's Eastern Province. I hold a BS in Electrical Engineering from the University of Colorado Boulder, and my background is in satellite hardware. My current interest is what you can build with the data those satellites return. Basira is one answer to that question.</p>
 
-      <!-- PLACEHOLDER: contact line — email + LinkedIn -->
-      <p class="about-contact">You can reach me at <a href="mailto:placeholder@example.com">placeholder@example.com</a>, or find me on <a href="#">LinkedIn</a>.</p>
+      <p class="about-contact">You can find me on <a href="https://www.linkedin.com/in/ahmed-zainaddin">LinkedIn</a>.</p>
     </div>
   </section>
 
@@ -250,10 +208,9 @@
     <p class="footer-mark">Basira <span class="arabic">بصيرة</span></p>
     <p class="footer-year">2026</p>
     <nav class="footer-links">
-      <a href="#">GitHub</a>
-      <a href="#">Technical memo (PDF)</a>
-      <a href="mailto:placeholder@example.com">Email</a>
-      <a href="#">LinkedIn</a>
+      <a href="https://github.com/a7zain/basira">GitHub</a>
+      <a href="research/dust-honesty/">Research</a>
+      <a href="https://www.linkedin.com/in/ahmed-zainaddin">LinkedIn</a>
     </nav>
     <p class="footer-muted">Built with Sentinel-1, Sentinel-2, Python, and Leaflet. No backend.</p>
   </footer>
