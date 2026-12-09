@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piece F — Can a blind radar detector map Jeddah's demolitions? — Basira research</title>
+  <meta name="description" content="Piece F: a pre-registered blind Sentinel-1 detector over 4,085 Jeddah cells. Null on the locked test (11% of razed-district cells flagged in the campaign window vs 0.6% in established districts), because the largest radar drop often comes in 2023 as clearance continues.">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1>Piece F — Can a blind radar detector map Jeddah's demolitions?</h1>
+<p><em>Ahmed Zainaddin · Basira research · pre-registered test · locked
+and written up 10 December 2026</em></p>
+<h2 id="summary">Summary</h2>
+<p><a href="../jeddah-demolition-radar/">Piece E</a> showed that
+Sentinel-1 radar drops when Jeddah districts are razed, <em>as long as
+you already know where and when to look</em>. This piece removes that
+help. It cuts Jeddah into 4,085 land cells of 500 m. In each cell, a
+fixed rule looks for the largest 12-month drop in radar backscatter (VV)
+between mid-2020 and mid-2026, and flags the cell if the drop is 1.5 dB
+or more. The detector is given no dates and no places. Its output was
+then compared with OpenStreetMap boundaries of eight districts razed in
+2021–2022 and six established districts. All of these rules were <a
+href="docs/pre_registration.md">pre-registered</a> before the grid was
+read.</p>
+<p><strong>The primary result is null, and the map is the
+finding.</strong></p>
+<ul>
+<li><strong>Where (H1).</strong> 11.2% of cells in razed districts were
+flagged with a drop during the campaign (October 2021 to December 2022).
+In established districts the figure was 0.6%, which is 19 times lower.
+The locked test needed both at least 25% and at least 5 times lower. The
+ratio passed and the share did not.</li>
+<li><strong>When (H2).</strong> In 4 of the 7 districts with a published
+schedule, the median drop month came within 3 months of the scheduled
+start. The test needed 5.</li>
+</ul>
+<p>The share fails for a clear reason. <strong>In razed districts, the
+largest radar drop often comes in 2023, not 2022.</strong> 31% of
+razed-district cells were flagged at some point, against under 2% of
+established cells. But for most of them, the biggest 12-month fall lands
+after the campaign window. Radar keeps falling as rubble is cleared and
+the ground is graded, which piece E also showed at district level.
+Counting “any time” instead of “during the campaign” would pass. That
+reading came after the data, so it does not change the result.</p>
+<figure>
+<img style="max-width:100%;height:auto" src="figures/demolition_map.png"
+alt="Jeddah cells flagged by the blind detector, coloured by the year of their largest radar drop. White outlines: razed districts. Green: established districts. Dashed grey: districts reported razed only in part. Grey background: median VV, where brighter means more built up." />
+<figcaption aria-hidden="true">Jeddah cells flagged by the blind
+detector, coloured by the year of their largest radar drop. White
+outlines: razed districts. Green: established districts. Dashed grey:
+districts reported razed only in part. Grey background: median VV, where
+brighter means more built up.</figcaption>
+</figure>
+<h2 id="what-the-map-shows-exploratory">What the map shows
+(exploratory)</h2>
+<ul>
+<li><strong>A large cluster I did not label.</strong> In central-south
+Jeddah (about 39.17–39.25 E, 21.45–21.50 N), 101 of 176 land cells are
+flagged, and 56 of them drop in 2022. Using OpenStreetMap boundaries,
+this area covers Al Hindawiyah, Ath Thaalibah, Al Quraiyat, As Sabil, Al
+Kandarah and An Nazlah. They were not in my reference set because I had
+no published schedule for them. The radar says they were cleared in 2022
+and 2023. That needs checking against news and imagery before it is
+stated as fact.</li>
+<li><strong>Established districts stay quiet.</strong> Across Al Rawdah,
+Al Zahra and Al Salamah, no cell is flagged at any time. Al Hamra, Al
+Naeem and Al Basateen have one flagged cell each.</li>
+<li><strong>Districts reported only in part.</strong> Every one of Al
+Jamiah’s 19 cells is flagged, but mostly with drops in 2023. Al Rabwah
+has 9 cells flagged, around August 2022, and Al Aziziyah has 6, around
+July 2022. Al Rehab has 1.</li>
+<li><strong>Later change.</strong> Flags outside all labelled districts
+peak in 2022 (130 cells) and again in 2025 (108 cells). The 2025 flags
+sit mostly on the northern and eastern edges and along the coast. I have
+not checked what they are. Candidates include later redevelopment (for
+example, evacuation notices in Al Ruwais in 2025), new construction on
+open ground, and noise.</li>
+</ul>
+<h2 id="why-the-null-still-helps">Why the null still helps</h2>
+<p>The detector is very specific: established districts almost never
+trigger it. Its sensitivity, measured inside a fixed window, is low
+because demolition plays out over more than a year. A better design
+would score the total fall over two years, or flag a cell when its
+post-period level stays below its 2020–2021 level. Either would need its
+own pre-registration, and this result gives a fair threshold to start
+from.</p>
+<p>For Basira, this means a city-scale radar demolition map is possible
+from free data, with very few false alarms in stable areas. It should
+report <em>when clearance finished</em> as well as when it started.</p>
+<h2 id="method">Method</h2>
+<ul>
+<li><strong>Grid.</strong> 39.10–39.40 E, 21.40–21.72 N, in 500 m cells
+in UTM zone 37N, 71 × 63 cells. Cells with median VV below −15 dB (sea
+and very smooth ground) are excluded, which leaves 4,085 cells.</li>
+<li><strong>Radar.</strong> Sentinel-1 RTC VV, relative orbit 14
+(Planetary Computer). For each month, the acquisition nearest the 15th
+is averaged onto the grid in linear power. That gives 82 months from
+January 2020 to November 2026. January 2022 has no scene because
+Sentinel-1B failed.</li>
+<li><strong>Detector.</strong> In each cell, the step is the mean of the
+12 months after a candidate month minus the mean of the 12 months
+before. The candidate month itself is excluded, and each side needs at
+least 6 months. Candidates run from 2020-07 to 2026-05. A cell is
+flagged if its most negative step is −1.5 dB or lower.</li>
+<li><strong>Sensitivity.</strong> At −1.0 dB, the shares are 14.1% in
+razed and 2.5% in established districts. At −2.0 dB they are 9.7% and
+0.6%. Neither threshold passes H1.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>District boundaries are OpenStreetMap administrative lines, not the
+actual demolition footprints. A razed district can include streets,
+schools and blocks that were left standing, so its share can never reach
+100%.</li>
+<li>The only reference for dates is a published schedule, and actual
+clearance may have run later. The H2 misses are all late: Bani Malik
+October against May, Al Rawabi October against June, and Al Fadl
+November against July.</li>
+<li>One orbit and one city. The cell size and threshold were fixed in
+advance and not tuned.</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<p><code>scripts/build_grid.py</code> (run by
+<code>.github/workflows/piece-f-extract.yml</code>) builds
+<code>data/vv_grid.npz</code>. <code>scripts/analyze.py</code> runs the
+locked detector and writes <code>data/results.json</code> and
+<code>data/flags.csv</code>, which lists every flagged cell with its
+coordinates and drop month. <code>scripts/figure.py</code> draws the
+map. District polygons are in <code>data/districts.geojson</code> (©
+OpenStreetMap contributors, ODbL).</p>
+<p><strong>Cite.</strong> Zainaddin, A. (2026). <em>Piece F: Can a blind
+radar detector map Jeddah’s demolitions?</em> Basira research.
+https://a7zain.github.io/basira/research/jeddah-demolition-map/</p>
+
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+ "threshold_db": -1.5,
+ "valid_cells": 4085,
+ "flagged_cells": 643,
+ "flagged_campaign_cells": 202,
+ "H1": {
+  "razed_share": 0.112,
+  "razed_cells": 277,
+  "established_share": 0.006,
+  "established_cells": 161,
+  "pass": false
+ },
+ "H2": {
+  "passed": 4,
+  "tested": 7,
+  "pass": false
+ },
+ "primary_result": "null",
+ "districts": {
+  "bani_malik": {
+   "cells": 22,
+   "flagged_any": 6,
+   "flagged_campaign": 5,
+   "median_drop_month": "2022-10",
+   "scheduled": "2022-05",
+   "H2_pass": false
+  },
+  "al_wurud": {
+   "cells": 14,
+   "flagged_any": 3,
+   "flagged_campaign": 3,
+   "median_drop_month": "2022-07",
+   "scheduled": "2022-05",
+   "H2_pass": true
+  },
+  "al_rawabi": {
+   "cells": 19,
+   "flagged_any": 11,
+   "flagged_campaign": 3,
+   "median_drop_month": "2022-10",
+   "scheduled": "2022-06",
+   "H2_pass": false
+  },
+  "al_muntazahat": {
+   "cells": 55,
+   "flagged_any": 21,
+   "flagged_campaign": 7,
+   "median_drop_month": "2022-09",
+   "scheduled": "2022-06",
+   "H2_pass": true
+  },
+  "al_adl": {
+   "cells": 8,
+   "flagged_any": 7,
+   "flagged_campaign": 2,
+   "median_drop_month": "2022-07",
+   "scheduled": "2022-07",
+   "H2_pass": true
+  },
+  "al_fadl": {
+   "cells": 44,
+   "flagged_any": 17,
+   "flagged_campaign": 3,
+   "median_drop_month": "2022-11",
+   "scheduled": "2022-07",
+   "H2_pass": false
+  },
+  "umm_al_salam": {
+   "cells": 107,
+   "flagged_any": 15,
+   "flagged_campaign": 3,
+   "median_drop_month": "2022-09",
+   "scheduled": "2022-08",
+   "H2_pass": true
+  },
+  "ghulail": {
+   "cells": 8,
+   "flagged_any": 6,
+   "flagged_campaign": 5,
+   "median_drop_month": "2022-02"
+  },
+  "al_hamra": {
+   "cells": 23,
+   "flagged_any": 1,
+   "flagged_campaign": 1,
+   "median_drop_month": "2022-02"
+  },
+  "al_rawdah": {
+   "cells": 33,
+   "flagged_any": 0,
+   "flagged_campaign": 0
+  },
+  "al_zahra": {
+   "cells": 31,
+   "flagged_any": 0,
+   "flagged_campaign": 0
+  },
+  "al_naeem": {
+   "cells": 23,
+   "flagged_any": 1,
+   "flagged_campaign": 0
+  },
+  "al_salamah": {
+   "cells": 27,
+   "flagged_any": 0,
+   "flagged_campaign": 0
+  },
+  "al_basateen": {
+   "cells": 24,
+   "flagged_any": 1,
+   "flagged_campaign": 0
+  },
+  "al_jamiah": {
+   "cells": 19,
+   "flagged_any": 19,
+   "flagged_campaign": 3,
+   "median_drop_month": "2022-07"
+  },
+  "al_aziziyah": {
+   "cells": 28,
+   "flagged_any": 6,
+   "flagged_campaign": 6,
+   "median_drop_month": "2022-07"
+  },
+  "al_rehab": {
+   "cells": 25,
+   "flagged_any": 1,
+   "flagged_campaign": 1,
+   "median_drop_month": "2022-05"
+  },
+  "al_rabwah": {
+   "cells": 31,
+   "flagged_any": 9,
+   "flagged_campaign": 9,
+   "median_drop_month": "2022-08"
+  }
+ },
+ "radar_months": 82,
+ "sensitivity": {
+  "-1.0": {
+   "razed_share": 0.141,
+   "razed_cells": 277,
+   "established_share": 0.025,
+   "established_cells": 161,
+   "pass": false
+  },
+  "-2.0": {
+   "razed_share": 0.097,
+   "razed_cells": 277,
+   "established_share": 0.006,
+   "established_cells": 161,
+   "pass": false
+  }
+ },
+ "flags_outside_labelled_by_year": {
+  "2020": 43,
+  "2021": 67,
+  "2022": 130,
+  "2023": 67,
+  "2024": 50,
+  "2025": 108,
+  "2026": 54
+ },
+ "flags_all_by_year": {
+  "2020": 46,
+  "2021": 76,
+  "2022": 178,
+  "2023": 116,
+  "2024": 60,
+  "2025": 111,
+  "2026": 56
+ }
+}
