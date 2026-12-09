@@ -1,0 +1,45 @@
+name: Piece C extraction
+
+# Pulls the pre-registered monthly Sentinel-1/Sentinel-2 series for one site per job and
+# pushes the CSV to its own branch (results/piece-c-<site>). Extraction only: no tests.
+on:
+  push:
+    branches: [main]
+    paths: ["research/radar-construction-signal/scripts/build_series.py", ".github/workflows/piece-c-extract.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: piece-c-extract
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [mukaab, expo_2030, built_control, desert_control]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[stac]"
+      - name: Extract
+        run: python research/radar-construction-signal/scripts/build_series.py --site ${{ matrix.site }}
+      - name: Push to results branch
+        run: |
+          f=research/radar-construction-signal/data/series_${{ matrix.site }}.csv
+          test -s "$f"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b results/piece-c-${{ matrix.site }}
+          git add -f "$f"
+          git commit -m "Piece C: raw monthly series, ${{ matrix.site }} (extraction only, run ${{ github.run_id }})"
+          git push -f origin results/piece-c-${{ matrix.site }}
