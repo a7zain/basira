@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piece D — Is there a radar drift over quiet ground around Riyadh? — Basira research</title>
+  <meta name="description" content="Piece D: pre-registered test at 16 quiet desert sites. No common Sentinel-1 VV drift (median −0.020 dB a year, 95% CI −0.035 to +0.036); quiet-site trends span −0.08 to +0.17 dB a year.">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1>Piece D — Is there a radar drift over quiet ground around Riyadh?</h1>
+<p><em>Ahmed Zainaddin · Basira research · pre-registered test · locked
+and written up 10 December 2026</em></p>
+<h2 id="summary">Summary</h2>
+<p><a href="../radar-construction-signal/">Piece C</a> failed partly
+because its two control sites drifted slightly down over 2020–2026
+(−0.064 and −0.054 dB a year), just outside a ±0.05 dB a year band I had
+picked by judgement. This piece asks whether that drift is real across
+quiet ground, and how wide the normal spread of trends is. Before
+reading any data, I <a
+href="docs/pre_registration.md">pre-registered</a> 16 desert boxes on
+two rings around Riyadh, chosen by geometry alone.</p>
+<p><strong>The primary result is null: there is no common
+drift.</strong> All 16 sites passed the optical screens (no farms, no
+surface change). Their median VV trend is −0.020 dB a year, and its 95%
+bootstrap interval runs from −0.035 to +0.036, so it includes zero.</p>
+<p><strong>The useful finding is the spread.</strong> Quiet desert
+trends range from −0.077 to +0.174 dB a year (2.5th to 97.5th
+percentile: −0.067 to +0.170). Both of piece C’s controls sit inside
+that range. Piece C’s locked result stays null, but its ±0.05 band was
+too tight for seven years of single-box radar. A future test should use
+a band measured like this, not a guessed one.</p>
+<figure>
+<img style="max-width:100%;height:auto" src="figures/quiet_site_trends.png"
+alt="Left: VV trend at each quiet site, with piece C’s band and controls. Right: mean VV anomaly by year across all sites." />
+<figcaption aria-hidden="true">Left: VV trend at each quiet site, with
+piece C’s band and controls. Right: mean VV anomaly by year across all
+sites.</figcaption>
+</figure>
+<h2 id="what-was-tested">What was tested</h2>
+<ul>
+<li><strong>Sites.</strong> 0.02° boxes (about 2 km) at 45 km and 75 km
+from central Riyadh on the eight compass bearings. Same Sentinel-1 RTC
+VV (relative orbit 72) and Sentinel-2 L2A extraction as piece C, January
+2020 to November 2026, 82 radar months per site.</li>
+<li><strong>Optical screens, applied before reading radar.</strong> A
+site was dropped if its median NDVI was above 0.12, its bare-soil index
+trended by 0.005 a year or more, or it had fewer than 60 radar months.
+None was dropped. The highest NDVI was 0.112, at the box nearest Al
+Kharj’s farms.</li>
+<li><strong>H1 (primary).</strong> Median trend below zero, with the
+bootstrap 95% interval entirely below zero. Result: median −0.020,
+interval [−0.035, +0.036]. <strong>Fails.</strong></li>
+<li><strong>H2.</strong> Only applies if H1 passes. Not reached.</li>
+</ul>
+<h2 id="what-the-data-show-descriptive">What the data show
+(descriptive)</h2>
+<ul>
+<li><strong>Most sites drift slightly down and a few drift up.</strong>
+Ten of 16 trends are negative, all small (−0.01 to −0.08 dB a year), and
+one is zero. Five rise, three of them clearly: q75_090 (+0.17), q45_045
+(+0.16) and q45_135 (+0.09 dB a year). These are the reason there is no
+common drift. I did not check what is on the ground there. A rising
+trend on bare desert could be new tracks, fencing or gravel works too
+small to move the bare-soil index. Or it could be a moisture or
+roughness change.</li>
+<li><strong>Years matter more than trend.</strong> Averaged over all
+sites, 2021 sits +0.48 dB above normal and 2023 sits −0.36 dB below. A
+swing of that size, in only one or two years, can tilt a seven-year
+trend by a few hundredths of a dB a year. It is enough to push a site
+out of a ±0.05 band on its own. I have not tested why those years
+differ. Rain and soil moisture are the obvious candidate.</li>
+<li><strong>Satellite changes.</strong> On orbit 72, every scene up to
+May 2026 is from Sentinel-1A, and Sentinel-1D takes over from June 2026.
+In June 2026, when both appear, the two agree within 0.05 dB on average.
+So the switch does not explain the drift.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Desert only. Built-up quiet ground, like piece C’s Al Malaz control,
+may behave differently.</li>
+<li>One orbit, one region, seven years. The bootstrap resamples sites,
+not months, so it ignores the shared year-to-year swings. That makes the
+interval honest about site-to-site spread, but not about a drift that
+all sites share every year.</li>
+<li>The four rising sites were not inspected on imagery. Doing so would
+be exploratory.</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<p><code>scripts/build_series.py</code> (run by
+<code>.github/workflows/piece-d-extract.yml</code>) pulls the series.
+<code>scripts/analyze.py</code> applies the locked tests and writes
+<code>data/results.json</code>. <code>scripts/figure.py</code> draws the
+figure. All data are in <code>data/</code>.</p>
+<p><strong>Cite.</strong> Zainaddin, A. (2026). <em>Piece D: Is there a
+radar drift over quiet ground around Riyadh?</em> Basira research.
+https://a7zain.github.io/basira/research/radar-drift-quiet-sites/</p>
+
+    </article>
+  </main>
+</body>
+</html>

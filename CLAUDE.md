@@ -4,7 +4,7 @@
 
 Working context for all Claude sessions on Basira. Lives in repo root, not shipped to readers. Read at session start, update at session end.
 
-## Current State (as of 2026-12-09)
+## Current State (as of 2026-12-10)
 
 **Project:** Basira (بصيرة) — Saudi satellite change monitoring. Portfolio-with-research-engine: cinematic homepage (Qiddiya hero, KSP, Diriyah Gate) linking to research deep-dives under one umbrella question. Live at https://a7zain.github.io/basira/ (legacy branch build from `main` root, plus `static.yml`). Repo `a7zain/basira` (old name `sar-change-detection` redirects). Basira is also the change-detection engine of Tayf (طيف), Ahmed's Earth-observation initiative.
 
@@ -19,12 +19,16 @@ Working context for all Claude sessions on Basira. Lives in repo root, not shipp
 - Tools that need no account: `basira series` (Earth Search S2 monthly index series), `basira change` (SAR log-ratio on any two rasters), `basira fuse` (radar–optical fusion with a per-pixel source map).
 - Library modules: `indices`, `sar/ops`, `series` (climatology, anomalies, persistence, Theil–Sen), `scoring` (hotspot composite), `fusion`, `stac`, `rasterio_io`, `detectors` (Tayf: flare hotspots, site persistence, shore-vegetation mask, sea mask).
 - `src/phase1_aois.py` is a shim re-exporting `basira.timelapse.aois`, because the locked research scripts import `src.phase1_aois`. Do not edit the research scripts to fix imports.
-- Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (77, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
+- Install `pip install -e ".[stac,report,dev]"`. Tests in `tests/` (89, synthetic, no network). CI `.github/workflows/tests.yml` (ruff correctness rules + pytest on 3.11/3.12 + `basira list`).
 - Superseded v1 scripts live in `archive/src-v1/`.
 
 **SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` (README + `index.html`) builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV (orbit 72) series for the three sites, Jan 2020 to Nov 2026, 83 months each. Findings: cloud gaps are rare (248 of 249 site-months usable by SCL); radar cannot replace BSI month by month (held-out MAE 0.0075–0.0089 vs BSI SD 0.0098–0.0117; R² 0.27 Qiddiya, ~0 elsewhere); Qiddiya VV rises +0.31 dB/yr (13× Diriyah), an independent construction signal, r(VV, BSI) = −0.47. Fusion = two witnesses with a per-pixel agreement map, not gap-filling. KSP VV has unexplained high values in early 2020. Not pre-registered; next step is a pre-registered fusion study.
 
 **Piece C (radar-construction-signal):** SHIPPED 2026-12-09 (`research/radar-construction-signal/`, memo + `index.html`, pre-reg locked `7287aa8`). Sentinel-1 VV orbit 72 at Mukaab, Expo 2030 site, Al Malaz and desert controls, 83 months each, pulled by `.github/workflows/piece-c-extract.yml` (Claude sandbox cannot reach STAC). Primary result NULL: Mukaab step +3.18 dB at Oct 2023 (passes) but trend −0.37 dB/yr as the pit deepens; Expo step −0.13 dB (7 months after); controls −0.064 and −0.054 dB/yr (outside ±0.05). Exploratory: excavation vs build-up give opposite radar trends; small common downward drift. Follow-up needs its own pre-registration; retest Expo after Apr 2027.
+
+**Piece D (radar-drift-quiet-sites):** SHIPPED 2026-12-10 (pre-reg `a6b6a5f`). 16 desert boxes on 45/75 km rings around Riyadh, orbit 72. NULL: no common drift (median −0.020 dB/yr, CI [−0.035, +0.036]); quiet-site trend spread −0.077 to +0.174 dB/yr, so piece C's ±0.05 band was too tight. Year swings (2021 +0.48, 2023 −0.36 dB) dominate.
+
+**Piece E (jeddah-demolition-radar):** SHIPPED 2026-12-10 (pre-reg `c63c409`). 7 Jeddah districts razed May–Aug 2022 (dates: Saudi Gazette 30 May 2022), 4 controls, orbit 14, OSM district bounding boxes. PASS: 5/7 step ≤ −0.5 dB (Rawabi −1.77, Muntazahat −1.29), controls 4/4 flat. Ghulail largest drop Feb 2022 (−2.74 dB). Orbit 14 switches S1B→S1A (Jan 2022)→S1C (2025); controls flat across it. Next: polygon masks instead of bounding boxes (needs own pre-reg).
 
 **Repo hygiene (2026-12-08):** README rewritten; homepage placeholders replaced with real prose and links; `deploy.yml` removed (it deployed only `webapp/`); timelapse GIFs removed from the tree (still in git history before `a6b775e`, regenerable with `basira tl-render`; Claude sessions cannot create GitHub Releases); MIT LICENSE (research text and data CC BY 4.0); CITATION.cff.
 
@@ -95,6 +99,7 @@ Claude Code has historically created silent worktrees and reported success while
 
 ## Recent Commit Trail
 
+- 2026-12-10: pieces D (null, no common radar drift) and E (pass, radar sees Jeddah demolitions) pre-registered, extracted and shipped (see `docs/sessions/2026-12-10.md`)
 - 2026-12-09: piece C pre-registered, extracted, analysed, memo shipped (null result) (see `docs/sessions/2026-12-09.md`)
 - 2026-12-08: piece A memo, analysis tools, fusion note, licence, README (see `docs/sessions/2026-12-08.md`)
 - `633673c` package the pipeline as `basira` with one CLI, tests and CI

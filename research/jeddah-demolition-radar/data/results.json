@@ -1,0 +1,245 @@
+{
+ "sites": {
+  "bani_malik": {
+   "n_radar": 81,
+   "date": "2022-05",
+   "vv": {
+    "step": -0.46,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.015,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": false,
+   "recovery_2025_26_vs_before": -0.734
+  },
+  "al_wurud": {
+   "n_radar": 81,
+   "date": "2022-05",
+   "vv": {
+    "step": -0.556,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.007,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": true,
+   "recovery_2025_26_vs_before": -0.841
+  },
+  "al_rawabi": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": -1.769,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.026,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": true,
+   "recovery_2025_26_vs_before": -3.533
+  },
+  "al_muntazahat": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": -1.291,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.014,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": true,
+   "recovery_2025_26_vs_before": -2.607
+  },
+  "al_adl": {
+   "n_radar": 81,
+   "date": "2022-07",
+   "vv": {
+    "step": -0.693,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.014,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": true,
+   "recovery_2025_26_vs_before": -1.615
+  },
+  "al_fadl": {
+   "n_radar": 81,
+   "date": "2022-07",
+   "vv": {
+    "step": -0.804,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.01,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": true,
+   "recovery_2025_26_vs_before": -2.299
+  },
+  "umm_al_salam": {
+   "n_radar": 81,
+   "date": "2022-08",
+   "vv": {
+    "step": -0.447,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.003,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "active",
+   "H1_hit": false,
+   "recovery_2025_26_vs_before": -0.889
+  },
+  "al_hamra": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": -0.226,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.007,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "control",
+   "H2_hit": true
+  },
+  "al_rawdah": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": 0.002,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.004,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "control",
+   "H2_hit": true
+  },
+  "al_zahra": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": 0.046,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.003,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "control",
+   "H2_hit": true
+  },
+  "al_naeem": {
+   "n_radar": 82,
+   "date": "2022-06",
+   "vv": {
+    "step": 0.033,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": -0.002,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "control",
+   "H2_hit": true
+  },
+  "ghulail": {
+   "n_radar": 81,
+   "date": "2022-06",
+   "vv": {
+    "step": -2.136,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   },
+   "bsi": {
+    "step": 0.027,
+    "n_before": 12,
+    "n_after": 12,
+    "ok": true
+   },
+   "role": "secondary",
+   "largest_drop": {
+    "month": "2022-02",
+    "step": -2.739,
+    "n_before": 11,
+    "n_after": 12,
+    "ok": true
+   }
+  }
+ },
+ "H1": {
+  "hits": 5,
+  "tested": 7,
+  "pass": true
+ },
+ "H2": {
+  "hits": 4,
+  "tested": 4,
+  "pass": true
+ },
+ "primary_result": "pass",
+ "missing_sites": []
+}

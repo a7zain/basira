@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piece E — Can radar see Jeddah's 2022 demolitions? — Basira research</title>
+  <meta name="description" content="Piece E: pre-registered test. Sentinel-1 VV dropped by 0.5 dB or more at 5 of 7 Jeddah districts razed in 2022, on their scheduled dates, while 4 control districts stayed flat.">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1>Piece E — Can radar see Jeddah's 2022 demolitions?</h1>
+<p><em>Ahmed Zainaddin · Basira research · pre-registered test · locked
+and written up 10 December 2026</em></p>
+<h2 id="summary">Summary</h2>
+<p>In 2021 and 2022 Jeddah razed 32 informal districts on a public
+schedule. This piece asks a simple question: can Sentinel-1 radar see
+whole neighbourhoods being demolished? Standing buildings return a
+strong radar echo, because walls and the ground act like corner
+reflectors, and cleared lots return a weak one. Before reading any data,
+I <a href="docs/pre_registration.md">pre-registered</a> seven districts
+with published demolition dates and four long-established districts as
+controls. The test asked for a VV drop of at least 0.5 dB, comparing the
+12 months after each scheduled start with the 12 months before.</p>
+<p><strong>The primary result is a pass.</strong> Five of seven
+demolished districts dropped by at least 0.5 dB at their scheduled
+start, and all four controls stayed within ±0.5 dB.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>District</th>
+<th>Scheduled start</th>
+<th>VV step (12 after − 12 before)</th>
+<th>2025–26 vs before</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Al Rawabi</td>
+<td>Jun 2022</td>
+<td><strong>−1.77 dB</strong></td>
+<td>−3.53 dB</td>
+<td>hit</td>
+</tr>
+<tr class="even">
+<td>Al Muntazahat</td>
+<td>Jun 2022</td>
+<td><strong>−1.29 dB</strong></td>
+<td>−2.61 dB</td>
+<td>hit</td>
+</tr>
+<tr class="odd">
+<td>Al Fadl</td>
+<td>Jul 2022</td>
+<td><strong>−0.80 dB</strong></td>
+<td>−2.30 dB</td>
+<td>hit</td>
+</tr>
+<tr class="even">
+<td>Al Adl</td>
+<td>Jul 2022</td>
+<td><strong>−0.69 dB</strong></td>
+<td>−1.62 dB</td>
+<td>hit</td>
+</tr>
+<tr class="odd">
+<td>Al Wurud</td>
+<td>May 2022</td>
+<td><strong>−0.56 dB</strong></td>
+<td>−0.84 dB</td>
+<td>hit</td>
+</tr>
+<tr class="even">
+<td>Bani Malik</td>
+<td>May 2022</td>
+<td>−0.46 dB</td>
+<td>−0.73 dB</td>
+<td>miss</td>
+</tr>
+<tr class="odd">
+<td>Umm Al Salam</td>
+<td>Aug 2022</td>
+<td>−0.45 dB</td>
+<td>−0.89 dB</td>
+<td>miss</td>
+</tr>
+<tr class="even">
+<td>Al Hamra (control)</td>
+<td>Jun 2022</td>
+<td>−0.23 dB</td>
+<td></td>
+<td>flat</td>
+</tr>
+<tr class="odd">
+<td>Al Rawdah (control)</td>
+<td>Jun 2022</td>
+<td>+0.00 dB</td>
+<td></td>
+<td>flat</td>
+</tr>
+<tr class="even">
+<td>Al Zahra (control)</td>
+<td>Jun 2022</td>
+<td>+0.05 dB</td>
+<td></td>
+<td>flat</td>
+</tr>
+<tr class="odd">
+<td>Al Naeem (control)</td>
+<td>Jun 2022</td>
+<td>+0.03 dB</td>
+<td></td>
+<td>flat</td>
+</tr>
+</tbody>
+</table>
+<p>The two misses came very close (−0.46 and −0.45 dB), and both kept
+falling afterwards. The bare-soil index rose at all seven demolished
+districts across the same dates, by 0.003 to 0.026, so the optical
+record agrees.</p>
+<figure>
+<img style="max-width:100%;height:auto" src="figures/vv_districts.png"
+alt="Monthly VV at each district, relative to its 2021 mean. Dashed line: scheduled demolition start. Shaded: the campaign, October 2021 to November 2022." />
+<figcaption aria-hidden="true">Monthly VV at each district, relative to
+its 2021 mean. Dashed line: scheduled demolition start. Shaded: the
+campaign, October 2021 to November 2022.</figcaption>
+</figure>
+<h2 id="why-this-matters-for-basira">Why this matters for Basira</h2>
+<p><a href="../radar-construction-signal/">Piece C</a> found radar
+ambiguous at construction sites. At Mukaab it jumped when digging
+started and then fell as the pit deepened, and at the Expo site it
+showed nothing. Demolition gives the clearest answer so far. When
+buildings come down at neighbourhood scale, radar drops on the scheduled
+month and stays down for years. It does this even though each box is a
+rough rectangle that also covers streets and neighbouring blocks.</p>
+<p>So radar is a reliable witness to <em>loss of structures</em>, and a
+less predictable one for construction, which can raise or lower
+backscatter depending on the phase. That fits the two-witness design
+from the <a href="../sar-optical-fusion/">fusion note</a>: radar and
+optical each answer a different question.</p>
+<h2 id="what-was-tested">What was tested</h2>
+<ul>
+<li><strong>Sites.</strong> District boundaries come from OpenStreetMap
+administrative relations, and each box is the district’s bounding
+rectangle. Demolition dates come from the Jeddah Mayoralty schedule as
+reported by Okaz / Saudi Gazette on 22 and 30 May 2022. Quwaizah and
+Kilo 14 North had no OSM geometry and were left out before any data was
+read.</li>
+<li><strong>Data.</strong> Sentinel-1 RTC VV and Sentinel-2 L2A,
+monthly, January 2020 to November 2026. The extraction script locked the
+radar orbit (relative orbit 14) from the catalogue’s scene list before
+reading any pixels, and used it for every site. Each site has 81 or 82
+radar months.</li>
+<li><strong>H1.</strong> At least 5 of 7 demolished districts step down
+by 0.5 dB or more. Result: 5 of 7. <strong>Pass.</strong></li>
+<li><strong>H2.</strong> At least 3 of 4 controls step by less than 0.5
+dB either way at June 2022, the median start. Result: 4 of 4.
+<strong>Pass.</strong></li>
+</ul>
+<h2 id="descriptive-results">Descriptive results</h2>
+<ul>
+<li><strong>Ghulail.</strong> Its date was not public, so it was tested
+only descriptively. Its largest 12-month drop falls at <strong>February
+2022, at −2.74 dB</strong>. That fits Amnesty International’s report of
+a demolition round in January 2022, and of residents told to leave in
+February. December 2021 to January 2022 has no radar scene, because
+Sentinel-1B failed on 23 December 2021.</li>
+<li><strong>No rebuilding yet.</strong> In 2025–2026, every demolished
+district sits further below its pre-demolition level than it did in the
+first year after. Rubble removal and grading took the signal down
+further, and nothing has gone back up yet.</li>
+<li><strong>Satellite switches.</strong> Orbit 14 over Jeddah was imaged
+by Sentinel-1B until December 2021, by Sentinel-1A from 2022, and by
+Sentinel-1C from 2025. The first switch falls inside the before window.
+The controls cross the same switch with steps between −0.23 and +0.05
+dB, so the switch does not explain the drops.</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Bounding boxes include ground outside each district, which dilutes
+the step. The two misses may be dilution: Umm Al Salam’s box is about 9
+km by 7 km and partly open land. A polygon mask would sharpen this. That
+is a method change for a future test, not a fix for this one.</li>
+<li>The dates are scheduled starts, not observed ones. A delay would
+blur the step, and would bias the test toward a miss.</li>
+<li>One city, one orbit, one kind of demolition, which here means dense
+low-rise informal housing. Towers or industrial sites may behave
+differently.</li>
+<li>No ground truth beyond the published schedule. As in the other
+Basira pieces, the claim is that the satellite signal drops where and
+when demolition was scheduled.</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<p><code>scripts/build_series.py</code> (run by
+<code>.github/workflows/piece-e-extract.yml</code>) pulls the series.
+<code>scripts/analyze.py</code> applies the locked tests and writes
+<code>data/results.json</code>. <code>scripts/figure.py</code> draws the
+figure. All data are in <code>data/</code>.</p>
+<p><strong>Cite.</strong> Zainaddin, A. (2026). <em>Piece E: Can radar
+see Jeddah’s 2022 demolitions?</em> Basira research.
+https://a7zain.github.io/basira/research/jeddah-demolition-radar/</p>
+
+    </article>
+  </main>
+</body>
+</html>
