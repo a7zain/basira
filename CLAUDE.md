@@ -4,7 +4,7 @@
 
 Working context for all Claude sessions on Basira. Lives in repo root, not shipped to readers. Read at session start, update at session end.
 
-## Current State (as of 2026-12-08)
+## Current State (as of 2026-12-09)
 
 **Project:** Basira (بصيرة) — Saudi satellite change monitoring. Portfolio-with-research-engine: cinematic homepage (Qiddiya hero, KSP, Diriyah Gate) linking to research deep-dives under one umbrella question. Live at https://a7zain.github.io/basira/ (legacy branch build from `main` root, plus `static.yml`). Repo `a7zain/basira` (old name `sar-change-detection` redirects). Basira is also the change-detection engine of Tayf (طيف), Ahmed's Earth-observation initiative.
 
@@ -23,6 +23,8 @@ Working context for all Claude sessions on Basira. Lives in repo root, not shipp
 - Superseded v1 scripts live in `archive/src-v1/`.
 
 **SAR-optical fusion (exploratory, 2026-12-08):** `research/sar-optical-fusion/` (README + `index.html`) builds monthly S2 (clear share, NDVI, BSI) and S1 RTC VV (orbit 72) series for the three sites, Jan 2020 to Nov 2026, 83 months each. Findings: cloud gaps are rare (248 of 249 site-months usable by SCL); radar cannot replace BSI month by month (held-out MAE 0.0075–0.0089 vs BSI SD 0.0098–0.0117; R² 0.27 Qiddiya, ~0 elsewhere); Qiddiya VV rises +0.31 dB/yr (13× Diriyah), an independent construction signal, r(VV, BSI) = −0.47. Fusion = two witnesses with a per-pixel agreement map, not gap-filling. KSP VV has unexplained high values in early 2020. Not pre-registered; next step is a pre-registered fusion study.
+
+**Piece C (radar-construction-signal):** SHIPPED 2026-12-09 (`research/radar-construction-signal/`, memo + `index.html`, pre-reg locked `7287aa8`). Sentinel-1 VV orbit 72 at Mukaab, Expo 2030 site, Al Malaz and desert controls, 83 months each, pulled by `.github/workflows/piece-c-extract.yml` (Claude sandbox cannot reach STAC). Primary result NULL: Mukaab step +3.18 dB at Oct 2023 (passes) but trend −0.37 dB/yr as the pit deepens; Expo step −0.13 dB (7 months after); controls −0.064 and −0.054 dB/yr (outside ±0.05). Exploratory: excavation vs build-up give opposite radar trends; small common downward drift. Follow-up needs its own pre-registration; retest Expo after Apr 2027.
 
 **Repo hygiene (2026-12-08):** README rewritten; homepage placeholders replaced with real prose and links; `deploy.yml` removed (it deployed only `webapp/`); timelapse GIFs removed from the tree (still in git history before `a6b775e`, regenerable with `basira tl-render`; Claude sessions cannot create GitHub Releases); MIT LICENSE (research text and data CC BY 4.0); CITATION.cff.
 
@@ -93,6 +95,7 @@ Claude Code has historically created silent worktrees and reported success while
 
 ## Recent Commit Trail
 
+- 2026-12-09: piece C pre-registered, extracted, analysed, memo shipped (null result) (see `docs/sessions/2026-12-09.md`)
 - 2026-12-08: piece A memo, analysis tools, fusion note, licence, README (see `docs/sessions/2026-12-08.md`)
 - `633673c` package the pipeline as `basira` with one CLI, tests and CI
 - `6f46744` site and README: placeholders replaced, links fixed

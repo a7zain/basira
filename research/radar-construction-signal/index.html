@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does radar see construction start at new sites? — Basira research</title>
+  <meta name="description" content="Piece C: a pre-registered test of Sentinel-1 radar at two new Riyadh construction sites and two controls. Primary result null; Mukaab steps up 3.2 dB at its reported start, then falls as the pit deepens.">
+  <meta name="author" content="Ahmed Zainaddin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/main.css">
+  <style>
+    article table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.92em; }
+    article th, article td { border-bottom: 1px solid rgba(127,127,127,.3); padding: .45rem .5rem; text-align: left; vertical-align: top; }
+    article code { font-size: .9em; }
+    article blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid rgba(127,127,127,.5); font-style: italic; }
+  </style>
+</head>
+<body>
+  <main class="aoi-prose" style="padding: 3rem var(--gutter, 1.5rem) 5rem;">
+    <p style="margin-bottom: 2.5rem;"><a href="../../index.html">← Back to Basira</a></p>
+    <article>
+<h1 id="piece-c">Piece C — Does radar see construction start at new sites?</h1>
+<p><em>Ahmed Zainaddin · Basira research · pre-registered test · locked
+9 December 2026, written up 9 December 2026</em></p>
+<h2 id="summary">Summary</h2>
+<p>The <a href="../sar-optical-fusion/">radar–optical fusion note</a>
+found that Sentinel-1 radar backscatter (VV) at Qiddiya rose about +0.31
+dB a year from 2020 to 2026, while the vegetation and bare-ground
+readings told their own story. That was found after looking at the data,
+so it could be luck. This piece tests it properly: before pulling any
+data I locked a <a href="docs/pre_registration.md">pre-registration</a>
+that says what radar should do at two new construction sites in Riyadh
+and at two places where nothing should change.</p>
+<p><strong>The primary result is null.</strong> The locked rule needed
+three things at once: a step up of at least 0.5 dB at both new sites
+when construction started, and a flat trend (within ±0.05 dB a year) at
+both control sites. Only one of the four checks passed.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Site</th>
+<th>Role</th>
+<th>Step at reported start</th>
+<th>Trend 2020–2026</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mukaab (New Murabba)</td>
+<td>active, start Oct 2023</td>
+<td><strong>+3.18 dB</strong> (12 months before, 11 after)</td>
+<td>−0.37 dB/yr</td>
+<td>step passes, trend fails</td>
+</tr>
+<tr class="even">
+<td>Expo 2030 site</td>
+<td>active, start Apr 2026</td>
+<td>−0.13 dB (7 months after)</td>
+<td>−0.01 dB/yr</td>
+<td>fails</td>
+</tr>
+<tr class="odd">
+<td>Al Malaz (built-up)</td>
+<td>control</td>
+<td>—</td>
+<td>−0.064 dB/yr</td>
+<td>just outside ±0.05</td>
+</tr>
+<tr class="even">
+<td>Desert east of Riyadh</td>
+<td>control</td>
+<td>—</td>
+<td>−0.054 dB/yr</td>
+<td>just outside ±0.05</td>
+</tr>
+</tbody>
+</table>
+<p>Radar did react at Mukaab, and on the month the project was reported
+to start. It did not react at the Expo site, and the controls were not
+quite flat enough. Under the rule I wrote before seeing the data, that
+is a null, and it ships as one.</p>
+<figure>
+<img style="max-width:100%;height:auto" src="figures/vv_series.png"
+alt="Monthly Sentinel-1 VV backscatter at the four sites, January 2020 to November 2026. The red dashed line marks the reported construction start." />
+<figcaption aria-hidden="true">Monthly Sentinel-1 VV backscatter at the
+four sites, January 2020 to November 2026. The red dashed line marks the
+reported construction start.</figcaption>
+</figure>
+<h2 id="what-was-tested">What was tested</h2>
+<p><strong>Question.</strong> If Qiddiya’s rising radar signal is really
+construction, radar should also show a clear change when work starts at
+other sites, and stay flat where nothing is being built.</p>
+<p><strong>Sites.</strong> Each box comes from public OpenStreetMap
+geometry, so anyone can check it.</p>
+<ul>
+<li><em>Mukaab</em> (OSM way 1360102817), the cube at the centre of New
+Murabba. Excavation was reported to start in October 2023.</li>
+<li><em>Expo 2030 site</em> (OSM way 1230049020), north of King Khalid
+Airport. Site work was reported to start in April 2026.</li>
+<li><em>Built-up control</em>, western Al Malaz: an old, fully built
+neighbourhood.</li>
+<li><em>Desert control</em>, 0.02° box of open desert east of Riyadh
+with no development.</li>
+</ul>
+<p>A third active site, the King Salman International Airport third
+runway, was dropped before any data was pulled because there is no
+public geometry for it.</p>
+<p><strong>Data.</strong> For each site and each month from January 2020
+to November 2026 (83 months): Sentinel-1 radiometrically
+terrain-corrected VV backscatter from relative orbit 72 (Planetary
+Computer), and Sentinel-2 L2A bare-soil index (BSI) and NDVI with the
+scene classification cloud mask (Earth Search). The pull ran in a GitHub
+Actions workflow and was checked row for row against a second run on my
+own computer. Every site has 82 radar months; January 2024 has no
+orbit-72 scene anywhere.</p>
+<p><strong>Hypotheses (locked).</strong></p>
+<ul>
+<li><em>H1, step.</em> Mean VV in the 12 months after the reported start
+minus the 12 months before is at least +0.5 dB at each active site.</li>
+<li><em>H2, trend.</em> Theil–Sen VV trend is at least +0.15 dB a year
+at active sites, and inside ±0.05 dB a year at controls.</li>
+<li><em>H3, link.</em> VV and BSI are negatively correlated at active
+sites, as at Qiddiya (r = −0.47). Descriptive only.</li>
+<li><em>Primary rule.</em> H1 passes at both active sites
+<strong>and</strong> both controls stay inside the H2 band.</li>
+<li><em>Halts.</em> Fewer than 60 radar months at a site, or fewer than
+6 months after a start. Neither halt fired: the Expo site has 7 months
+after its start, so it was tested, with 7 months instead of 12.</li>
+</ul>
+<h2 id="results">Results</h2>
+<p><strong>Mukaab.</strong> Average VV jumps from about −8.7 dB to about
+−5.1 dB in October 2023, the reported start month, and stays high
+through 2024. The 12-month step is +3.18 dB, six times the threshold.
+Then it falls: the yearly mean goes from −5.3 dB in 2024 to −8.7 dB in
+2025 and −11.2 dB in 2026, well below where it started. So the 2020–2026
+trend is negative (−0.37 dB a year) and H2 fails. VV and BSI are not
+negatively linked here (r = +0.13, n = 81).</p>
+<p><strong>Expo 2030 site.</strong> No step: −0.13 dB with 7 months of
+data after April 2026. The series looks like the years before it, with
+the same seasonal swing of about one decibel. One very bright month in
+mid-2025 (about −3 dB) stands out and is not explained.</p>
+<p><strong>Controls.</strong> Both drift slightly down: −0.064 dB a year
+in Al Malaz and −0.054 dB a year in the desert. Both are just outside
+the ±0.05 band I set. The desert has a strong seasonal cycle of about 2
+dB, low in winter and high in summer, which is the dominant feature of
+its series.</p>
+<p><strong>H3.</strong> The VV–BSI link is negative at the Expo site (r
+= −0.06) and both controls (about −0.23), and positive at Mukaab. None
+of these is near Qiddiya’s −0.47.</p>
+<h2 id="what-it-could-mean-exploratory-not-tested">What it could mean
+(exploratory, not tested)</h2>
+<p>Everything in this section came from looking at the results. None of
+it was in the pre-registration.</p>
+<ol type="1">
+<li><p><strong>Radar sees the start of excavation, then the
+pit.</strong> The Mukaab jump at the exact reported month is hard to
+call chance. A plausible reading is that new machinery, spoil heaps and
+vertical cut faces raise backscatter at first, and then a deep, smooth,
+wide pit sends more of the radar signal away from the satellite, so
+backscatter drops below the old level. If so, “construction raises
+radar” is only true for some phases. Qiddiya, which is mostly building
+up on graded ground, and Mukaab, which is digging down, would give
+opposite trends.</p></li>
+<li><p><strong>Small common drift.</strong> All four sites drift down,
+and the three non-Mukaab sites by similar amounts (−0.01 to −0.06 dB a
+year). That could be a small change in the radar product or calibration
+over time, rather than anything on the ground. It is too small to matter
+for Qiddiya’s +0.31 dB a year, but it is large enough to break a ±0.05
+band. A future control band should be set from a wider set of quiet
+sites, not chosen in advance.</p></li>
+<li><p><strong>Seven months is too short at the Expo site.</strong>
+Early site work on flat desert may not change the surface much. This
+site should be tested again once 12 full months have passed after April
+2026.</p></li>
+<li><p><strong>Short bright spikes at Mukaab in 2021–2022</strong> (six
+single months between −2 and +4 dB) look like demolition of the old
+buildings on the site, but I did not check this.</p></li>
+</ol>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Construction start dates come from news and project announcements,
+not site records. A start that was off by a few months would blur the
+step.</li>
+<li>Each site is one box averaged into one number a month. Mukaab’s box
+is small (about 700 m by 650 m), so a few bright objects can move the
+average.</li>
+<li>One orbit (72) only, so the viewing angle is fixed. Other orbits
+were not checked.</li>
+<li>Two active sites and two controls is a small sample. A null here
+says the locked rule failed at these four sites, not that radar cannot
+track construction.</li>
+<li>No ground truth. As in the other Basira pieces, the claim is about
+how the satellite signal behaves, not about what was built.</li>
+</ul>
+<h2 id="what-comes-next">What comes next</h2>
+<p>A follow-up should be pre-registered separately and should (a) model
+excavation and build-up as different phases rather than one direction,
+(b) set the control band from many quiet sites, and (c) retest the Expo
+site after April 2027.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Everything is in the repository under <a
+href="https://github.com/a7zain/basira/tree/main/research/radar-construction-signal"><code>research/radar-construction-signal/</code></a>.
+<code>scripts/build_series.py</code> pulls the monthly series (needs
+internet access to Earth Search and Planetary Computer; the workflow
+<code>.github/workflows/piece-c-extract.yml</code> runs it in GitHub
+Actions). <code>scripts/analyze.py</code> applies the locked tests and
+writes <code>data/results.json</code>. <code>scripts/figure.py</code>
+draws the figure. The pulled series are committed in <code>data/</code>,
+so the analysis runs offline in a second.</p>
+<p><strong>Cite.</strong> Zainaddin, A. (2026). <em>Piece C: Does radar
+see construction start at new sites?</em> Basira research.
+https://a7zain.github.io/basira/research/radar-construction-signal/</p>
+
+    </article>
+  </main>
+</body>
+</html>

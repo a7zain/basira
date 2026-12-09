@@ -1,0 +1,59 @@
+{
+ "sites": {
+  "mukaab": {
+   "n_months": 83,
+   "n_radar": 82,
+   "vv_trend_db_per_year": -0.368,
+   "r_vv_bsi": 0.128,
+   "n_r": 81,
+   "role": "active",
+   "reported_start": "2023-10",
+   "H1": {
+    "step_db": 3.183,
+    "n_before": 12,
+    "n_after": 11,
+    "pass": true
+   },
+   "H2_pass": false,
+   "H3_negative_r": false
+  },
+  "expo_2030": {
+   "n_months": 83,
+   "n_radar": 82,
+   "vv_trend_db_per_year": -0.011,
+   "r_vv_bsi": -0.062,
+   "n_r": 82,
+   "role": "active",
+   "reported_start": "2026-04",
+   "H1": {
+    "step_db": -0.128,
+    "n_before": 12,
+    "n_after": 7,
+    "pass": false
+   },
+   "H2_pass": false,
+   "H3_negative_r": true
+  },
+  "built_control": {
+   "n_months": 83,
+   "n_radar": 82,
+   "vv_trend_db_per_year": -0.064,
+   "r_vv_bsi": -0.24,
+   "n_r": 82,
+   "role": "control",
+   "H2_pass": false
+  },
+  "desert_control": {
+   "n_months": 83,
+   "n_radar": 82,
+   "vv_trend_db_per_year": -0.054,
+   "r_vv_bsi": -0.227,
+   "n_r": 82,
+   "role": "control",
+   "H2_pass": false
+  }
+ },
+ "primary_result": "null",
+ "primary_rule": "H1 passes at both active sites AND both controls within ±0.05 dB/yr",
+ "missing_sites": []
+}
